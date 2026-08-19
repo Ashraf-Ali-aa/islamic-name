@@ -30,7 +30,7 @@ function Home() {
       <h1>Islamic baby names</h1>
       <p className="lede">
         Explore names by the things people actually weigh up — how easy it is to
-        say, how long it is, whether it is classical or contemporary, whether its
+        say, how long it is, whether it sounds soft or strong, and whether its
         meaning points to devotion or to the world. Pick a spot; the nearest name
         appears in English and Arabic with its meaning.
       </p>
