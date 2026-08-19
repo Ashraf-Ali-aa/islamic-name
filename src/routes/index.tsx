@@ -5,7 +5,7 @@ import { dataset } from '~/lib/dataset'
 export const Route = createFileRoute('/')({
   component: Home,
   head: () => ({
-    meta: [{ title: 'Islamic Baby Names — explore by meaning, sound and era' }],
+    meta: [{ title: 'Islamic Baby Names — explore by meaning, sound and feel' }],
   }),
 })
 
@@ -36,10 +36,10 @@ function Home() {
       </p>
 
       <div className="actions" style={{ paddingTop: 0 }}>
-        <Link to="/explore" search={{ g: 'boy', x: 'pronounceability', y: 'era' }}>
+        <Link to="/explore" search={{ g: 'boy', x: 'pronounceability', y: 'tone' }}>
           Boys’ names ({counts.boy ?? 0})
         </Link>
-        <Link to="/explore" search={{ g: 'girl', x: 'pronounceability', y: 'era' }}>
+        <Link to="/explore" search={{ g: 'girl', x: 'pronounceability', y: 'tone' }}>
           Girls’ names ({counts.girl ?? 0})
         </Link>
       </div>

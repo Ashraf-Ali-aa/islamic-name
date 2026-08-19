@@ -1,11 +1,19 @@
 /**
- * The five axes of the plane.
+ * The four axes of the plane.
  *
  * Chosen for low mutual correlation — a plane of two correlated axes collapses
- * into a diagonal with empty corners. Notably absent: popularity/familiarity.
- * A model cannot know naming frequency, and asking it produces a confident
- * fabrication. Wikidata prominence is used to order the review queue instead,
- * and never reaches the UI.
+ * into a diagonal with empty corners.
+ *
+ * Notably absent: popularity/familiarity. A model cannot know naming frequency,
+ * and asking it produces a confident fabrication. Wikidata prominence orders the
+ * review queue instead, and never reaches the UI.
+ *
+ * Also absent: era (classical vs contemporary). It was here, and it was removed
+ * because nothing could score it. The corpus is built from name-site glosses,
+ * and no property of a spelling or a gloss reveals when a name came into use —
+ * so the axis was offered, scored for nothing, and drew an empty plane. An axis
+ * the data cannot support is worse than one less axis. If a future enrichment
+ * pass establishes era for a real share of the corpus, it belongs back here.
  *
  * All scores are 0..1. Pole labels are what the user actually sees on the axis
  * picker, so they are part of the product, not documentation.
@@ -24,13 +32,6 @@ export const AXES = {
     low: 'Short',
     high: 'Long',
     help: 'Syllable count and weight, not letter count.',
-  },
-  era: {
-    id: 'era',
-    label: 'Era',
-    low: 'Classical',
-    high: 'Contemporary',
-    help: 'Attested among the earliest generations, or in modern use.',
   },
   tone: {
     id: 'tone',

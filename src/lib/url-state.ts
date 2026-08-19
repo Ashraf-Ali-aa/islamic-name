@@ -11,8 +11,8 @@ export interface ExploreSearch {
 }
 
 // Both defaults must be axes the whole corpus is scored on, or the first thing
-// a visitor sees is an empty plane. `era` is scored only where a model or a
-// human supplied it, so it is not a safe default.
+// a visitor sees is an empty plane. An unknown or dropped axis in the URL — `era`
+// was removed — falls back here rather than 404ing, so old links keep working.
 const DEFAULT_X: AxisId = 'pronounceability'
 const DEFAULT_Y: AxisId = 'tone'
 

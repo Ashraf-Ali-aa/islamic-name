@@ -167,7 +167,7 @@ function main() {
         syllableWeight: round3(syllableWeight(primary)),
         sound: round3(sound(primary)),
         // Omitted, not defaulted, when the gloss uses no vocabulary the term
-        // map reads. No `era` at all — see the header of lib/heuristics.ts.
+        // map reads. See the header of lib/heuristics.ts.
         ...(toneScore === undefined ? {} : { tone: round3(toneScore) }),
       },
       notes: entry.genderConflict

@@ -60,7 +60,7 @@ function Shortlist() {
               then share the list with whoever you are deciding with.
             </p>
             <div className="actions" style={{ paddingTop: 0 }}>
-              <Link to="/explore" search={{ g: 'boy', x: 'pronounceability', y: 'era' }}>
+              <Link to="/explore" search={{ g: 'boy', x: 'pronounceability', y: 'tone' }}>
                 Start exploring
               </Link>
             </div>

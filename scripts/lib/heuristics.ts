@@ -12,11 +12,12 @@
  * by how many unfamiliar graphemes they contain; it cannot tell you the true
  * difficulty, and it does not claim to.
  *
- * The line this file does not cross: `era` is absent. Whether a name is
- * attested among the first generations or coined last decade is a historical
- * fact about the name, not a property of its letters or its gloss. There is no
- * honest way to compute it here, so scraped names carry no `era` score and the
- * axis picker hides it for them rather than inventing one.
+ * The line this file does not cross: it scores nothing it cannot read. Whether a
+ * name is attested among the first generations or coined last decade is a
+ * historical fact, not a property of its letters — there was an `era` axis, and
+ * it was removed rather than filled with a guess. `tone` follows the same rule:
+ * a gloss using no vocabulary the term map recognises gets no tone score at all,
+ * and the name is simply left off any plane using that axis.
  *
  * When `3-enrich.ts` runs with a real key, model scores replace everything
  * here wholesale — these are the floor, not the ceiling.

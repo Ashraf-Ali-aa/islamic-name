@@ -33,9 +33,9 @@ function sharedRoot(a: IslamicName, b: IslamicName): boolean {
 }
 
 /**
- * Compared over the axes BOTH names carry. Axis coverage is sparse — a scraped
- * name has no `era` score — and treating a missing score as 0 would make two
- * names look alike purely for sharing a gap.
+ * Compared over the axes BOTH names carry. Axis coverage is sparse — `tone` is
+ * absent wherever the gloss used no vocabulary the term map reads — and treating
+ * a missing score as 0 would make two names look alike purely for sharing a gap.
  */
 function axisSimilarity(a: IslamicName, b: IslamicName): number {
   let sum = 0

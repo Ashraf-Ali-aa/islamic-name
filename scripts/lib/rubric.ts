@@ -27,12 +27,6 @@ export const ANCHORS = {
     { name: 'Fatimah', score: 0.55, why: 'Three light syllables.' },
     { name: 'Abdurrahman', score: 0.98, why: 'Five syllables, several heavy.' },
   ],
-  era: [
-    { name: 'Khadijah', score: 0.05, why: 'Companion of the earliest generation; unmistakably classical.' },
-    { name: 'Aisha', score: 0.25, why: 'Classical, but in continuous common use since.' },
-    { name: 'Yasmin', score: 0.7, why: 'Old word, but its use as a given name is largely modern.' },
-    { name: 'Lian', score: 0.95, why: 'Contemporary usage with no classical attestation as a name.' },
-  ],
   tone: [
     { name: 'Abdullah', score: 0.02, why: 'Meaning is servitude to God; purely devotional.' },
     { name: 'Iman', score: 0.15, why: 'Faith itself — devotional, but an abstract quality rather than an act.' },

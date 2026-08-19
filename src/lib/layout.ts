@@ -4,10 +4,10 @@ import { AXIS_IDS, type AxisId } from '~/lib/axes'
 /**
  * Where each name sits on the plane, as 0..1 fractions.
  *
- * NOT the raw axis scores. Raw scores are badly clustered — most classical names
- * score era ≈ 0.05 and pronounceability ≈ 0.8, so plotting them directly leaves
- * four-fifths of the plane empty and crowds everything into one corner, which is
- * unusable with a thumb.
+ * NOT the raw axis scores. Raw scores are badly clustered — most names score
+ * pronounceability ≈ 0.8 and land in a narrow band on every other axis, so
+ * plotting them directly leaves four-fifths of the plane empty and crowds
+ * everything into one corner, which is unusable with a thumb.
  *
  * So positions are percentile ranks within the names currently shown. Order is
  * preserved exactly; only the spacing changes. The cost is that distance on

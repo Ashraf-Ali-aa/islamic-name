@@ -35,7 +35,7 @@ review queue — it never reaches the UI, where it would be misread as a
 statistic about babies rather than about documented historical figures.
 
 Points are placed by **percentile rank**, not raw score. Raw scores cluster
-badly — most classical names sit at era ≈ 0.05 — which leaves four-fifths of the
+badly — most names sit in a narrow band on every axis — which leaves four-fifths of the
 plane empty. Ranking preserves order and spreads the points; the cost is that
 on-screen distance no longer reads as difference in score. Sorting and
 similarity still use the raw values.
@@ -48,7 +48,7 @@ Blended, and mostly explainable:
   all sit on ح-م-د. A parent recognises that instantly, and an embedding of
   their English glosses would miss it entirely, because the glosses differ.
 - **same meaning category** (0.15)
-- **distance in the 5-axis space** (0.20)
+- **distance in the axis space** (0.20)
 - **embedding cosine** (0.15) — a tiebreak, and optional
 
 Because the first three carry 85%, the app works well with no embedding
@@ -130,9 +130,15 @@ with no attribution is still refused.
 A scraped row is a spelling, an Arabic form and a gloss. From that,
 `scripts/lib/heuristics.ts` derives `pronounceability`, `syllableWeight` and
 `sound` (functions of the spelling) and `tone` (a weighted mean over the
-vocabulary the gloss uses). It derives **no `era` score at all**, because
+vocabulary the gloss uses).
+
+There was a fifth axis, **era** (classical vs contemporary). It was removed:
 whether a name is attested among the first generations or coined last decade is
-a historical fact about the name, not a property of its letters.
+a historical fact about the name, not a property of its letters or its gloss, so
+nothing in this corpus could score it and it only ever drew an empty plane. An
+axis the data cannot support is worse than one axis fewer. `tone` follows the
+same rule but survives, because most glosses can be read — the ones that cannot
+carry no tone score rather than a default.
 
 So `axes` is a sparse map. A name is simply absent from any plane using an axis
 it has no score for, the axis picker labels how many names each axis covers, and

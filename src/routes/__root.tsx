@@ -2,7 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-r
 import appCss from '~/styles/app.css?url'
 import { DraftBanner } from '~/components/Chrome'
 
-const TITLE = 'Islamic Baby Names — explore by meaning, sound and era'
+const TITLE = 'Islamic Baby Names — explore by meaning, sound and feel'
 const DESCRIPTION =
   'Find Islamic baby names by the qualities you care about: how easy it is to say, how long it is, classical or contemporary, devotional or worldly. Each name in English and Arabic, with its meaning and root.'
 

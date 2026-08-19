@@ -52,7 +52,6 @@ const DraftSchema = z.object({
       axes: z.object({
         pronounceability: z.number(),
         syllableWeight: z.number(),
-        era: z.number(),
         tone: z.number(),
         sound: z.number(),
       }),

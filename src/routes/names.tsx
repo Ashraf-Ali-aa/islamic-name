@@ -12,7 +12,7 @@ export const Route = createFileRoute('/names')({
       {
         name: 'description',
         content:
-          'The full list of names, each with its Arabic form and meaning. Sort by pronounceability, length, era, meaning or sound.',
+          'The full list of names, each with its Arabic form and meaning. Sort by pronounceability, length, meaning or sound.',
       },
     ],
   }),
