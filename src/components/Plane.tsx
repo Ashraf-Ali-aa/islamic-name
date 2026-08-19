@@ -18,13 +18,16 @@ interface Props {
 /**
  * The plane.
  *
- * SVG rather than canvas: at ~75 points there is no performance argument for
- * canvas, and SVG gives real focusable elements, which is the difference between
- * a chart a screen reader can use and one it cannot.
+ * SVG rather than canvas: SVG gives real focusable elements, which is the
+ * difference between a chart a screen reader can use and one it cannot. At ~900
+ * points that choice is no longer free, which is what the frame coalescing and
+ * the change check below are paying for.
  *
- * Tapping empty space snaps to the nearest name. A user aiming at a region means
- * "something around here", and refusing to answer unless they hit a 5px dot
- * would make the whole interaction feel broken on a thumb.
+ * Tapping empty space snaps to the nearest name, and dragging keeps snapping as
+ * the finger moves. A user aiming at a region means "something around here", and
+ * refusing to answer unless they hit a 5px dot would make the whole interaction
+ * feel broken on a thumb. Scrubbing is the other half of that: the plane is a
+ * space to sweep through, not a set of 900 tiny buttons.
  */
 export function Plane({ names, x, y, selected, neighbourSlugs, onSelect }: Props) {
   const ref = useRef<SVGSVGElement>(null)
@@ -62,10 +65,10 @@ export function Plane({ names, x, y, selected, neighbourSlugs, onSelect }: Props
   const neighbours = useMemo(() => new Set(neighbourSlugs), [neighbourSlugs])
   const selectedPoint = plot.find((p) => p.name.slug === selected)
 
-  const snapToNearest = useCallback(
-    (clientX: number, clientY: number) => {
+  const nearestSlug = useCallback(
+    (clientX: number, clientY: number): string | null => {
       const rect = ref.current?.getBoundingClientRect()
-      if (!rect) return
+      if (!rect) return null
       const px = clientX - rect.left
       const py = clientY - rect.top
       let best: { slug: string; d: number } | null = null
@@ -73,10 +76,51 @@ export function Plane({ names, x, y, selected, neighbourSlugs, onSelect }: Props
         const d = (p.cx - px) ** 2 + (p.cy - py) ** 2
         if (!best || d < best.d) best = { slug: p.name.slug, d }
       }
-      if (best) onSelect(best.slug)
+      return best?.slug ?? null
     },
-    [plot, onSelect],
+    [plot],
   )
+
+  /**
+   * Dragging scrubs the plane; a tap is just a drag that did not move.
+   *
+   * Two things keep this affordable with ~900 points on screen. Moves are
+   * coalesced into one animation frame, so a 120Hz pointer stream cannot
+   * outrun rendering; and a selection is only published when the nearest name
+   * actually CHANGES, which across a dense cloud is a small fraction of moves.
+   * Each one is a router navigation, and firing those per pointermove would
+   * spend the whole frame budget in the router.
+   */
+  const dragging = useRef(false)
+  const queued = useRef<{ x: number; y: number } | null>(null)
+  const frame = useRef(0)
+  const published = useRef<string | undefined>(selected)
+
+  useEffect(() => {
+    published.current = selected
+  }, [selected])
+
+  const flush = useCallback(() => {
+    frame.current = 0
+    const point = queued.current
+    queued.current = null
+    if (!point) return
+    const slug = nearestSlug(point.x, point.y)
+    if (slug && slug !== published.current) {
+      published.current = slug
+      onSelect(slug)
+    }
+  }, [nearestSlug, onSelect])
+
+  const track = useCallback(
+    (clientX: number, clientY: number) => {
+      queued.current = { x: clientX, y: clientY }
+      if (!frame.current) frame.current = requestAnimationFrame(flush)
+    },
+    [flush],
+  )
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
   const xAxis = AXES[x]
   const yAxis = AXES[y]
@@ -86,11 +130,24 @@ export function Plane({ names, x, y, selected, neighbourSlugs, onSelect }: Props
       ref={ref}
       className="plane"
       role="application"
-      aria-label={`Name plane. Horizontal axis ${xAxis.label}, vertical axis ${yAxis.label}. Tap anywhere to select the nearest name, or use the list view.`}
+      aria-label={`Name plane. Horizontal axis ${xAxis.label}, vertical axis ${yAxis.label}. Tap or drag to select the nearest name, or use the list view.`}
+      // Capture so a drag keeps reporting once the finger leaves the SVG, and
+      // so releasing outside it still ends the drag.
       onPointerDown={(e) => {
-        // Points handle their own taps; this is the snap-to-nearest fallback.
-        if ((e.target as Element).closest('[data-point]')) return
-        snapToNearest(e.clientX, e.clientY)
+        dragging.current = true
+        e.currentTarget.setPointerCapture(e.pointerId)
+        track(e.clientX, e.clientY)
+      }}
+      onPointerMove={(e) => {
+        if (!dragging.current) return
+        track(e.clientX, e.clientY)
+      }}
+      onPointerUp={(e) => {
+        dragging.current = false
+        e.currentTarget.releasePointerCapture(e.pointerId)
+      }}
+      onPointerCancel={() => {
+        dragging.current = false
       }}
     >
       <line className="axis-line" x1={PAD.left} y1={size.h - PAD.bottom} x2={size.w - PAD.right} y2={size.h - PAD.bottom} />
@@ -141,6 +198,10 @@ export function Plane({ names, x, y, selected, neighbourSlugs, onSelect }: Props
               opacity={dim ? 0.35 : 1}
             />
             {/* A 22px transparent target over a 9px dot: thumbs are not styluses. */}
+            {/* Keyboard and screen-reader target only. Pointer input is handled
+                by the SVG itself so that a drag which starts on a point scrubs
+                like any other — the nearest-point search returns this same
+                name, so nothing is lost by not handling the tap here. */}
             <circle
               className="point-hit"
               cx={cx}
@@ -150,7 +211,6 @@ export function Plane({ names, x, y, selected, neighbourSlugs, onSelect }: Props
               role="button"
               aria-label={`${primarySpelling(name)} — ${name.meaning.short}`}
               aria-pressed={isSelected}
-              onPointerDown={() => onSelect(name.slug)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()

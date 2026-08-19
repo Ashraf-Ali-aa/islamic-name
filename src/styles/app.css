@@ -169,7 +169,10 @@ a { color: inherit; }
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  touch-action: manipulation;
+  /* The plane is scrubbed by dragging, so the browser must not claim the
+     gesture for panning. Safe here because .app is a fixed 100svh with
+     overflow hidden — there is no page scroll to preserve. */
+  touch-action: none;
   display: block;
 }
 

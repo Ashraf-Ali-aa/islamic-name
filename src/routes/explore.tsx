@@ -59,7 +59,7 @@ function Explore() {
             ? 'No names are scored on both of these criteria yet — pick another pair'
             : valid
               ? 'Dashed lines mark related names — tap one to move there'
-              : `Tap anywhere to find the nearest name — ${names.length} of ${all.length} shown`}
+              : `Tap or drag across the plane — ${names.length} of ${all.length} names shown`}
         </p>
       </div>
 
