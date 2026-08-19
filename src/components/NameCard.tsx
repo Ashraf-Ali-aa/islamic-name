@@ -181,9 +181,40 @@ export function NameCard({
         </p>
       ))}
 
-      {name.sources.scrapedFrom.length > 0 && name.sources.verifiedAgainst.length === 0 && (
+      {/* Lane corroborates the sites: his definition is the better one, so it is
+          shown, cited, and the entry stops being labelled unchecked. */}
+      {name.lexicon?.agrees && (
+        <p className="lexicon lexicon-agrees">
+          <span className="note-kind">
+            Lane’s Lexicon, under{' '}
+            <span lang="ar" dir="rtl">
+              {name.lexicon.headword}
+            </span>
+          </span>
+          {name.lexicon.gloss}
+        </p>
+      )}
+
+      {/* Lane has this spelling and says something else. Both are shown and
+          neither is declared the winner — a mismatch can equally mean the name
+          sites mis-transliterated the Arabic, and nothing here can tell which. */}
+      {name.lexicon && !name.lexicon.agrees && (
+        <p className="lexicon lexicon-differs">
+          <span className="note-kind">Sources differ</span>
+          Lane’s Lexicon gives{' '}
+          <span lang="ar" dir="rtl">
+            {name.lexicon.headword}
+          </span>{' '}
+          as “{name.lexicon.gloss}” — which is not the meaning above. Either
+          reading may be the right one for this name.
+        </p>
+      )}
+
+      {name.sources.scrapedFrom.length > 0 && (
         <p className="attribution">
-          <span className="note-kind">Meaning as given by</span>
+          <span className="note-kind">
+            {name.lexicon?.agrees ? 'Also given by' : 'Meaning as given by'}
+          </span>
           {name.sources.scrapedFrom.map((s, i) => (
             <span key={s.site}>
               {i > 0 && ', '}
@@ -192,7 +223,7 @@ export function NameCard({
               </a>
             </span>
           ))}
-          . Not yet checked against a lexicon.
+          {name.lexicon ? '.' : '. Not found in Lane’s Lexicon, so not yet checked against one.'}
         </p>
       )}
 

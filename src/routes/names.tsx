@@ -31,12 +31,17 @@ function NameList() {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<Sort>('alpha')
   const [gender, setGender] = useState<'all' | 'boy' | 'girl'>('all')
+  // The most useful filter on this dataset: two thirds of it is quoted from
+  // name sites and one ninth is corroborated by Lane. Someone who cares about
+  // the difference should be able to see only the latter.
+  const [source, setSource] = useState<'all' | 'lexicon'>('all')
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase()
     return dataset.names
       .filter((n) => {
         if (gender !== 'all' && n.gender !== gender && n.gender !== 'unisex') return false
+        if (source === 'lexicon' && !n.lexicon?.agrees) return false
         if (!q) return true
         return (
           n.spellings.some((s) => s.latin.toLowerCase().includes(q)) ||
@@ -55,7 +60,7 @@ function NameList() {
         if (typeof y !== 'number') return -1
         return y - x
       })
-  }, [query, sort, gender])
+  }, [query, sort, gender, source])
 
   return (
     <>
@@ -64,11 +69,12 @@ function NameList() {
       <div className="page">
         <h1>All names</h1>
         <p className="lede">
-          {dataset.names.length} names
-          {dataset.unverified
-            ? ', quoted from name sites and not yet checked against a lexicon'
-            : ', each checked against a lexicon before publication'}
-          . Search by spelling, meaning, Arabic or root.
+          {dataset.names.length} names. {dataset.provenance.lexiconBacked} have a
+          meaning corroborated by Lane’s <em>Arabic-English Lexicon</em>;{' '}
+          {dataset.provenance.lexiconDiffers} are in Lane with a differing
+          definition, shown on the name’s page; the remaining{' '}
+          {dataset.provenance.quotedOnly} are quoted from name sites only. Search
+          by spelling, meaning, Arabic or root.
         </p>
 
         <div className="toolbar">
@@ -83,6 +89,19 @@ function NameList() {
             <option value="all">All</option>
             <option value="boy">Boys</option>
             <option value="girl">Girls</option>
+          </select>
+        </div>
+
+        <div className="toolbar">
+          <select
+            value={source}
+            onChange={(e) => setSource(e.target.value as typeof source)}
+            aria-label="Filter by how the meaning is sourced"
+          >
+            <option value="all">Any source</option>
+            <option value="lexicon">
+              Backed by Lane’s Lexicon ({dataset.provenance.lexiconBacked})
+            </option>
           </select>
         </div>
 
@@ -105,7 +124,15 @@ function NameList() {
               <li key={n.slug}>
                 <Link className="name-row" to="/name/$slug" params={{ slug: n.slug }}>
                   <span className="name-row-main">
-                    <strong>{primarySpelling(n)}</strong>
+                    <strong>
+                      {primarySpelling(n)}
+                      {n.lexicon?.agrees && (
+                        <span className="lex-mark" title="Meaning corroborated by Lane’s Lexicon">
+                          {' '}
+                          ✦
+                        </span>
+                      )}
+                    </strong>
                     <small>{n.meaning.short}</small>
                   </span>
                   <span className="ar" lang="ar" dir="rtl">

@@ -13,8 +13,9 @@ export function DraftBanner() {
   if (!dataset.unverified) return null
   return (
     <p className="draft-banner">
-      Meanings here are quoted from name sites and have not yet been checked
-      against a lexicon. Each name page names its sources.
+      {dataset.provenance.lexiconBacked} of {dataset.names.length} meanings are
+      backed by Lane’s <em>Arabic-English Lexicon</em>; the rest are quoted from
+      name sites and not yet checked. Every name page says which it is.
     </p>
   )
 }
@@ -152,6 +153,20 @@ export function AxisPicker({
 export function Footer() {
   return (
     <footer className="footer">
+      <p>
+        Definitions marked as from Lane come from Edward William Lane’s{' '}
+        <em>An Arabic-English Lexicon</em> (London, 1863–1893), which is in the
+        public domain. Text provided by the{' '}
+        <a href="https://www.perseus.tufts.edu" rel="noopener">
+          Perseus Digital Library
+        </a>
+        , with funding from The U.S. Department of Education and The Max Planck
+        Society, as corrected by the{' '}
+        <a href="https://laneslexicon.github.io" rel="noopener">
+          Lane’s Lexicon project
+        </a>
+        .
+      </p>
       <p>
         Meanings and many of the Arabic forms are quoted from{' '}
         <a href="https://muslimnames.com" rel="noopener nofollow">muslimnames.com</a>,{' '}

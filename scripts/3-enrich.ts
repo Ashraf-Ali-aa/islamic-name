@@ -193,6 +193,8 @@ async function main() {
         category: draft.category,
         origin: draft.origin,
         axes: draft.axes,
+        // Filled in by 8-lexicon-check.ts.
+        lexicon: null,
         notes: draft.notes.map((n) => ({ ...n, sources: [] })),
         sources: {
           wikidata: source.wikidata,

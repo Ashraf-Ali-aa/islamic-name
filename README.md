@@ -56,9 +56,11 @@ provider configured at all.
 
 ### Verification
 
-No meaning on this site has been checked against Lane's *Arabic-English
-Lexicon* or Hans Wehr yet. `verified: true` is set by a human, one entry at a
-time, and by nothing else.
+`verified: true` is set by a human reading the entry against Lane's
+*Arabic-English Lexicon* and Hans Wehr, one entry at a time, and by nothing
+else. Separately, every entry is checked mechanically against Lane — see
+[Checking against a lexicon](#checking-against-a-lexicon) — which is a real
+check and a narrower claim, and the two are never conflated in the UI.
 
 `npm run data:build` ships an entry only if it is **verified** or
 **attributed** — carrying the named sources its meaning was quoted from, which
@@ -78,7 +80,9 @@ ordinary diff and the site build is deterministic, offline, and needs no API key
 
 ```
 npm run data:scrape      # five name sites  → data/scraped.json     (attributed)
-npm run data:scraped     # score + filter   → data/scraped-candidates.json
+npm run data:lexicon     # Lane's TEI XML   → data/lexicon.json     (Perseus, PD)
+npm run data:scraped     # score, filter, check against Lane
+                         #                  → data/scraped-candidates.json
 npm run data:roster      # Wikidata SPARQL  → data/roster.json      (CC0)
 npm run data:etymology   # Wiktionary       → data/etymology.json   (CC BY-SA)
 npm run data:enrich      # Claude           → data/candidates.json  (DRAFTS)
@@ -119,11 +123,57 @@ citation, and some are plainly wrong — the corpus has Hira glossed as حيرة
 (confusion) where the cave is حراء. Nothing here has been near a lexicon.
 
 **What makes it publishable anyway.** Every entry carries the sites its meaning
-came from, and the card prints them: *"Meaning as given by muslimnames.com,
-muslimname.info. Not yet checked against a lexicon."* That is a weaker claim
-than the site otherwise makes, and an honest one. `data:build` will ship an
-entry that is `verified` **or** attributed, and nothing else — a model draft
-with no attribution is still refused.
+came from, and the card prints them. That is a weaker claim than the site
+otherwise makes, and an honest one. `data:build` will ship an entry that is
+`verified` **or** attributed, and nothing else — a model draft with no
+attribution is still refused.
+
+### Checking against a lexicon
+
+> The XML is not committed (80MB). Fetch it once with:
+> ```
+> mkdir -p data/.lane-cache && cd data/.lane-cache
+> curl -s https://api.github.com/repos/laneslexicon/lexicon_xml/contents \
+>   | grep -o 'https://raw[^"]*\.xml' | xargs -n1 -P4 curl -sSLO
+> ```
+
+
+Every candidate is looked up in Edward Lane's *An Arabic-English Lexicon*
+(London, 1863–1893), the standard scholarly lexicon of classical Arabic. The
+source is the Perseus Digital Library TEI XML as corrected by the
+[Lane's Lexicon project](https://laneslexicon.github.io) — 80MB of
+Buckwalter-encoded ASCII, parsed by `npm run data:lexicon` into an index of
+26,155 Arabic headwords with Lane's own definitions.
+
+`npm run data:scraped` then runs the check, and every name lands in one of three
+states, which the card renders differently:
+
+| State | Count | What the page shows |
+| --- | --- | --- |
+| **Agrees** | 202 | Lane's definition, cited, under his headword. Gains Lane's root. Marked as checked. |
+| **Differs** | 496 | Both readings, side by side, saying they differ. No winner declared. |
+| **Absent** | 1,102 | Unchanged: quoted from name sites, labelled unchecked. |
+
+Agreement means Lane's definition shares content vocabulary with the sites'.
+Two independent sources agreeing on **both** the spelling and the sense is
+strong evidence the entry is right, and it is what earns
+`verifiedAgainst: ["Lane's Arabic-English Lexicon"]`.
+
+A disagreement is reported, never resolved. The scraped Arabic is sometimes
+wrong, so a mismatch can equally mean the name sites mis-transliterated as that
+Lane contradicts them — and nothing in this pipeline can tell which. For the
+same reason a differing entry gets no root: a homograph match would attach the
+wrong one.
+
+`verified: true` still means a human read the entry against Lane and Hans Wehr.
+Nothing automated sets it. What the check establishes is narrower and labelled
+as such: the meaning has been checked against a lexicon, and here is what the
+lexicon says.
+
+**Side effect worth naming:** the 202 corroborated names gained a real
+triliteral root, which was `null` for every scraped name before. Root carries
+0.5 of the similarity blend, so the strongest signal in the whole design was
+dead weight for the scraped corpus until this step existed.
 
 ### Why the axes are sparse
 

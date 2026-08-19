@@ -43,3 +43,4 @@ data/.wikitext-cache.json
 /.nitro
 src/routeTree.gen.ts
 data/.scrape-cache/
+data/.lane-cache/

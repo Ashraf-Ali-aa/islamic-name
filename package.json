@@ -12,7 +12,8 @@
     "data:etymology": "node --experimental-strip-types scripts/2-fetch-etymology.ts",
     "data:enrich": "node --experimental-strip-types scripts/3-enrich.ts",
     "data:embed": "node --experimental-strip-types scripts/4-embed.ts",
-    "data:scraped": "node --experimental-strip-types scripts/6-scraped-candidates.ts",
+    "data:lexicon": "node --experimental-strip-types scripts/7-build-lexicon.ts",
+    "data:scraped": "node --experimental-strip-types scripts/6-scraped-candidates.ts && node --experimental-strip-types scripts/8-lexicon-check.ts",
     "data:build": "node --experimental-strip-types scripts/5-build-dataset.ts",
     "data:queue": "node --experimental-strip-types scripts/review-queue.ts"
   },

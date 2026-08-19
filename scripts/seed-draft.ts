@@ -131,6 +131,7 @@ function main() {
       category: d.category,
       origin: d.origin,
       axes,
+      lexicon: null,
       notes: d.notes ?? [],
       sources: { wikidata: entry.wikidata, wiktionary: ety?.wiktionary ?? null, verifiedAgainst: [], scrapedFrom: [] },
       prominence: entry.prominence,

@@ -92,6 +92,7 @@ function main() {
       category: c.category,
       origin: c.origin,
       axes: c.axes,
+      lexicon: c.lexicon ?? null,
       notes: c.notes,
       sources: c.sources,
     }
@@ -123,8 +124,15 @@ function main() {
     neighbours[name.slug] = neighboursFor(name, names, embeddings, 5).map((n) => n.slug)
   }
 
+  const provenance = {
+    lexiconBacked: names.filter((n) => n.lexicon?.agrees).length,
+    lexiconDiffers: names.filter((n) => n.lexicon && !n.lexicon.agrees).length,
+    quotedOnly: names.filter((n) => !n.lexicon).length,
+  }
+
   const dataset = DatasetSchema.parse({
     version: 1,
+    provenance,
     // Date only: a timestamp would churn the diff on every rebuild.
     generatedAt: new Date().toISOString().slice(0, 10),
     unverified: shipping.some((c) => !c.verified),
@@ -137,6 +145,10 @@ function main() {
     acc[n.gender] = (acc[n.gender] ?? 0) + 1
     return acc
   }, {})
+  log(
+    'build',
+    `lexicon: ${provenance.lexiconBacked} backed by Lane, ${provenance.lexiconDiffers} differing, ${provenance.quotedOnly} quoted only`,
+  )
   log('build', `wrote ${names.length} names → ${paths.dataset}`)
   log('build', `boys ${byGender.boy ?? 0} · girls ${byGender.girl ?? 0} · unisex ${byGender.unisex ?? 0}`)
 }

@@ -563,3 +563,39 @@ a { color: inherit; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Lexicon block. Two states that must not look alike: a definition Lane
+   corroborates is the strongest claim on the card, while a disagreement is a
+   caution. Same shape, different weight — the reader should be able to tell
+   which one they are looking at without reading the label. */
+.lexicon {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.lexicon-agrees {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid transparent;
+}
+
+.lexicon-differs {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+}
+
+.lexicon [lang='ar'] {
+  font-family: var(--font-arabic);
+  font-size: 1.15em;
+}
+
+/* Marks a list row whose meaning Lane corroborates. Deliberately quiet: it is
+   a provenance hint while scanning, and the name page carries the real claim. */
+.lex-mark {
+  color: var(--accent);
+  font-size: 0.85em;
+}

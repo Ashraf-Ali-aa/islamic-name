@@ -83,6 +83,25 @@ export const NameSchema = z.object({
     )
     .partial(),
 
+  /**
+   * What Lane's *Arabic-English Lexicon* has for this spelling, if anything.
+   *
+   * `agrees` is the whole point of the field. When Lane and the name sites say
+   * the same thing, two independent sources corroborate both the spelling and
+   * the sense, and the card presents Lane's definition as the meaning. When they
+   * differ, the card shows BOTH and says they differ — it does not adjudicate,
+   * because a mismatch can equally mean the sites mis-transliterated the Arabic.
+   */
+  lexicon: z
+    .object({
+      source: z.string(),
+      headword: z.string(),
+      gloss: z.string(),
+      agrees: z.boolean(),
+    })
+    .nullable()
+    .default(null),
+
   notes: z.array(NoteSchema).default([]),
 
   sources: z.object({
@@ -128,6 +147,17 @@ export const DatasetSchema = z.object({
    * value of the entry, and a false one is worse than no claim at all.
    */
   unverified: z.boolean().default(false),
+  /** How the shipped meanings are sourced. Drives the banner's wording. */
+  provenance: z
+    .object({
+      /** Corroborated by Lane's Lexicon: the lexicon's own definition is shown. */
+      lexiconBacked: z.number().int(),
+      /** In Lane, but Lane says something else; both are shown. */
+      lexiconDiffers: z.number().int(),
+      /** Not in Lane; quoted from name sites only. */
+      quotedOnly: z.number().int(),
+    })
+    .default({ lexiconBacked: 0, lexiconDiffers: 0, quotedOnly: 0 }),
   names: z.array(NameSchema),
   /** slug -> neighbour slugs, precomputed at build time. */
   neighbours: z.record(z.string(), z.array(z.string())),

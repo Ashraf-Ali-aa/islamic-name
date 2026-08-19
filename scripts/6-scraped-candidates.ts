@@ -170,6 +170,7 @@ function main() {
         // map reads. See the header of lib/heuristics.ts.
         ...(toneScore === undefined ? {} : { tone: round3(toneScore) }),
       },
+      lexicon: null,
       notes: entry.genderConflict
         ? [
             {
