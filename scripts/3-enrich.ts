@@ -199,6 +199,7 @@ async function main() {
           wikidata: source.wikidata,
           wiktionary: ety?.wiktionary ?? null,
           verifiedAgainst: [],
+          scrapedFrom: [],
         },
         prominence: source.prominence,
         // Never set by this script. Only a human sets this.

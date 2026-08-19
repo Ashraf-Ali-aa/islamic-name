@@ -61,15 +61,17 @@ function NamePage() {
         <div className="actions">
           <Link
             to="/explore"
-            search={{ g: gender, x: 'pronounceability', y: 'era', n: name.slug }}
+            search={{ g: gender, x: 'pronounceability', y: 'tone', n: name.slug }}
           >
             See it on the plane
           </Link>
         </div>
 
         <p className="lede" style={{ marginTop: 22, fontSize: 13 }}>
-          {primarySpelling(name)} is {ORIGIN_LABEL[name.origin].toLowerCase()} in origin
-          {name.root ? `, from the root ${name.root.letters.join(' ')} (${name.root.latin})` : ''}.{' '}
+          {primarySpelling(name)}
+          {name.origin ? ` is ${ORIGIN_LABEL[name.origin].toLowerCase()} in origin` : ''}
+          {name.root ? `, from the root ${name.root.letters.join(' ')} (${name.root.latin})` : ''}
+          {name.origin || name.root ? '. ' : ' '}
           {name.sources.wiktionary && (
             <>
               Root and vowelled form from{' '}

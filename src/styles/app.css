@@ -546,3 +546,20 @@ a { color: inherit; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Source attribution for an entry whose meaning is quoted rather than checked.
+   Styled as a qualifier on the claim the card just made, not as fine print —
+   it is the difference between "this means X" and "these sites say X", so it
+   has to be as readable as the meaning above it. */
+.attribution {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.attribution a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

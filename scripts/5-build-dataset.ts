@@ -3,25 +3,41 @@
  *
  * Three things happen here that matter:
  *
- *  1. Only VERIFIED candidates ship. An unverified entry is a model's draft of a
- *     religious claim about someone's child's name; it does not go out under a
- *     label the reader will read as fact. `ALLOW_UNVERIFIED=1` exists for local
- *     UI work and is refused when building for production.
+ *  1. An entry ships only if it is VERIFIED or ATTRIBUTED. A bare unverified
+ *     entry is a model's draft of a religious claim about someone's child's
+ *     name; it does not go out under a label the reader will read as fact.
+ *     `ALLOW_UNVERIFIED=1` exists for local UI work and is refused in CI.
  *  2. `prominence` and `embedding` are STRIPPED. Prominence would be read as a
  *     popularity statistic, which it is not. Embeddings are build-time input.
  *  3. Neighbours are precomputed, so the client ships a lookup rather than an
  *     O(n²) scorer and a vector file.
  */
-import { paths, readJson, writeJson, log } from './lib/io.ts'
+import { resolve } from 'node:path'
+import { ROOT, paths, readJson, writeJson, log } from './lib/io.ts'
 import { NameSchema, DatasetSchema, type IslamicName, type Candidate } from '../src/data/schema.ts'
 import { neighboursFor } from '../src/lib/similarity.ts'
 
 const ALLOW_UNVERIFIED = process.env.ALLOW_UNVERIFIED === '1'
 const IS_CI = process.env.CI === 'true'
 
+/**
+ * An entry whose meaning is quoted from named sources, with URLs, makes a
+ * different claim from one a model drafted: "these sites say this" rather than
+ * "this is what it means". The card renders that attribution, so the reader is
+ * never told the meaning is checked when it is not. That is why attributed
+ * entries are allowed through the production gate and model drafts are not.
+ */
+function isAttributed(c: Candidate): boolean {
+  return (c.sources.scrapedFrom?.length ?? 0) > 0
+}
+
 function main() {
-  const candidates = readJson<Candidate[]>(paths.candidates, [])
-  if (!candidates.length) throw new Error('No candidates. Run `npm run data:enrich` first.')
+  const enriched = readJson<Candidate[]>(paths.candidates, [])
+  const scraped = readJson<Candidate[]>(resolve(ROOT, 'data/scraped-candidates.json'), [])
+  const candidates = [...enriched, ...scraped]
+  if (!candidates.length) {
+    throw new Error('No candidates. Run `npm run data:enrich` or `npm run data:scraped` first.')
+  }
 
   if (ALLOW_UNVERIFIED && IS_CI) {
     throw new Error(
@@ -29,19 +45,34 @@ function main() {
     )
   }
 
-  const verified = candidates.filter((c) => c.verified)
-  const unverified = candidates.length - verified.length
-  const shipping = ALLOW_UNVERIFIED ? candidates : verified
+  const publishable = candidates.filter((c) => c.verified || isAttributed(c))
+  const held = candidates.length - publishable.length
+
+  // Collapse slug collisions only AFTER the gate. Deduping first would let a
+  // held-back draft shadow an entry that was allowed to ship, silently losing
+  // the name entirely rather than falling back to the version that qualifies.
+  const shipping: Candidate[] = []
+  const seen = new Set<string>()
+  for (const c of ALLOW_UNVERIFIED ? candidates : publishable) {
+    if (seen.has(c.slug)) continue
+    seen.add(c.slug)
+    shipping.push(c)
+  }
+
+  const verifiedCount = shipping.filter((c) => c.verified).length
+  const attributedCount = shipping.filter((c) => !c.verified && isAttributed(c)).length
 
   if (ALLOW_UNVERIFIED) {
-    log('build', `⚠ ALLOW_UNVERIFIED — shipping ${unverified} UNVERIFIED drafts. Local use only.`)
-  } else if (unverified > 0) {
-    log('build', `${unverified} unverified candidates held back; ${verified.length} shipping`)
+    log('build', `⚠ ALLOW_UNVERIFIED — shipping ${held} unattributed drafts too. Local use only.`)
+  } else if (held > 0) {
+    log('build', `${held} unverified, unattributed drafts held back`)
   }
+  log('build', `${verifiedCount} verified · ${attributedCount} attributed to source sites`)
 
   if (!shipping.length) {
     throw new Error(
-      'Nothing verified yet. Review data/candidates.json and set verified: true, ' +
+      'Nothing publishable. Review data/candidates.json and set verified: true, ' +
+        'run `npm run data:scraped` for attributed entries, ' +
         'or run with ALLOW_UNVERIFIED=1 for local UI work.',
     )
   }

@@ -132,7 +132,7 @@ function main() {
       origin: d.origin,
       axes,
       notes: d.notes ?? [],
-      sources: { wikidata: entry.wikidata, wiktionary: ety?.wiktionary ?? null, verifiedAgainst: [] },
+      sources: { wikidata: entry.wikidata, wiktionary: ety?.wiktionary ?? null, verifiedAgainst: [], scrapedFrom: [] },
       prominence: entry.prominence,
       verified: false,
       embedding: null,

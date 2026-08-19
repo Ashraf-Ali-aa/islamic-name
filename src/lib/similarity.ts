@@ -32,14 +32,24 @@ function sharedRoot(a: IslamicName, b: IslamicName): boolean {
   return a.root.letters.every((l, i) => l === b.root!.letters[i])
 }
 
+/**
+ * Compared over the axes BOTH names carry. Axis coverage is sparse — a scraped
+ * name has no `era` score — and treating a missing score as 0 would make two
+ * names look alike purely for sharing a gap.
+ */
 function axisSimilarity(a: IslamicName, b: IslamicName): number {
   let sum = 0
+  let shared = 0
   for (const id of AXIS_IDS) {
-    const d = a.axes[id] - b.axes[id]
-    sum += d * d
+    const x = a.axes[id]
+    const y = b.axes[id]
+    if (typeof x !== 'number' || typeof y !== 'number') continue
+    sum += (x - y) ** 2
+    shared++
   }
-  // Normalise by the diagonal of the unit 5-cube so this lands in 0..1.
-  return 1 - Math.sqrt(sum) / Math.sqrt(AXIS_IDS.length)
+  // No overlap means no evidence either way, which is 0, not "identical".
+  if (shared === 0) return 0
+  return 1 - Math.sqrt(sum) / Math.sqrt(shared)
 }
 
 function cosine(a: number[], b: number[]): number {

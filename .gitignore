@@ -42,3 +42,4 @@ data/.wikitext-cache.json
 /.tanstack
 /.nitro
 src/routeTree.gen.ts
+data/.scrape-cache/

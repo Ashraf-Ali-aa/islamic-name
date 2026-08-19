@@ -16,17 +16,25 @@ import { AXIS_IDS, type AxisId } from '~/lib/axes'
  * for *finding* names, and the raw scores remain what sorting and similarity use.
  *
  * Ties share a position, so genuinely equal names do not get spread apart.
+ * A name with no score for an axis gets no position on it, and the plane drops
+ * it from any view using that axis. Ranking it against names that do have a
+ * score would place it somewhere specific, and "somewhere specific" is exactly
+ * the claim we do not have.
  */
-export type Positions = Record<string, Record<AxisId, number>>
+export type Positions = Record<string, Partial<Record<AxisId, number>>>
 
 export function computePositions(names: IslamicName[]): Positions {
   const positions: Positions = Object.fromEntries(
-    names.map((n) => [n.slug, {} as Record<AxisId, number>]),
+    names.map((n) => [n.slug, {} as Partial<Record<AxisId, number>>]),
   )
   if (names.length === 0) return positions
 
   for (const axis of AXIS_IDS) {
-    const sorted = [...names].sort((a, b) => a.axes[axis] - b.axes[axis])
+    const scored = names.filter(
+      (n): n is IslamicName & { axes: Record<AxisId, number> } =>
+        typeof n.axes[axis] === 'number',
+    )
+    const sorted = [...scored].sort((a, b) => a.axes[axis]! - b.axes[axis]!)
 
     let i = 0
     while (i < sorted.length) {

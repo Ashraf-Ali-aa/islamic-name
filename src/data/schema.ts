@@ -49,7 +49,8 @@ export const NameSchema = z.object({
 
   meaning: z.object({
     short: z.string().min(1),
-    long: z.string().min(1),
+    /** Omitted when it would only repeat `short`; the card falls back to short. */
+    long: z.string().min(1).optional(),
   }),
 
   /**
@@ -63,23 +64,53 @@ export const NameSchema = z.object({
 
   gender: z.enum(['boy', 'girl', 'unisex']),
   category: z.enum(CATEGORY_IDS as [string, ...string[]]),
-  origin: z.enum(['quranic', 'hadith', 'classical', 'regional']),
+  /** Null when no source attested one; the card omits the chip rather than guessing. */
+  origin: z.enum(['quranic', 'hadith', 'classical', 'regional']).nullable(),
 
-  axes: z.object(
-    Object.fromEntries(AXIS_IDS.map((id) => [id, unit])) as Record<
-      (typeof AXIS_IDS)[number],
-      typeof unit
-    >,
-  ),
+  /**
+   * Sparse on purpose. An axis is present when something actually established a
+   * score for it, and absent otherwise — the scraped corpus can be scored for
+   * how a name sounds and what it means, but nothing about a spelling reveals
+   * whether the name is classical or modern. The plane hides an axis rather
+   * than plotting a number nobody derived; see `scripts/lib/heuristics.ts`.
+   */
+  axes: z
+    .object(
+      Object.fromEntries(AXIS_IDS.map((id) => [id, unit.optional()])) as Record<
+        (typeof AXIS_IDS)[number],
+        z.ZodOptional<typeof unit>
+      >,
+    )
+    .partial(),
 
   notes: z.array(NoteSchema).default([]),
 
-  /** Provenance for the roster half of the record. */
   sources: z.object({
     wikidata: z.string().nullable(),
     wiktionary: z.string().nullable(),
     /** What the meaning was checked against. Empty array => not yet verified. */
     verifiedAgainst: z.array(z.string()).default([]),
+    /**
+     * Name sites the meaning was taken from, verbatim. A non-empty list changes
+     * what the entry CLAIMS: not "this is what the name means" but "this is what
+     * these sites say it means". That is a weaker claim, and an honest one to
+     * publish before lexicon review, which is why such entries may ship while
+     * model drafts may not. The card renders the attribution; it is not optional
+     * decoration.
+     */
+    scrapedFrom: z
+      .array(
+        z.object({
+          site: z.string(),
+          /**
+           * Only a page about THIS name. Several sites could offer nothing but
+           * the A–Z listing the name was read from, which is not a citation, so
+           * the card links their homepage instead of pretending otherwise.
+           */
+          url: z.string().optional(),
+        }),
+      )
+      .default([]),
   }),
 })
 

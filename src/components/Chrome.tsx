@@ -13,7 +13,8 @@ export function DraftBanner() {
   if (!dataset.unverified) return null
   return (
     <p className="draft-banner">
-      Draft data — meanings have not yet been checked against a lexicon.
+      Meanings here are quoted from name sites and have not yet been checked
+      against a lexicon. Each name page names its sources.
     </p>
   )
 }
@@ -67,12 +68,29 @@ export function Header({
 export function AxisPicker({
   x,
   y,
+  coverage,
+  total,
   onChange,
 }: {
   x: AxisId
   y: AxisId
+  /** How many names on this plane carry a score for each axis. */
+  coverage: Record<AxisId, number>
+  total: number
   onChange: (next: { x: AxisId; y: AxisId }) => void
 }) {
+  // An axis scored for only part of the corpus still works, but choosing it
+  // shrinks the plane. Saying so in the option label is the difference between
+  // a user understanding why points vanished and assuming the site is broken.
+  const optionLabel = (id: AxisId) =>
+    coverage[id] >= total ? AXES[id].label : `${AXES[id].label} (${coverage[id]} names)`
+
+  // An axis nothing is scored on is not a choice, it is an empty plane. It stays
+  // in AXES because the enrichment pipeline fills it in; it just is not offered
+  // until something does. The currently selected axes are always listed, so a
+  // hand-edited URL still renders a coherent control.
+  const offered = AXIS_IDS.filter((id) => coverage[id] > 0 || id === x || id === y)
+
   return (
     <div className="axis-picker">
       <label>
@@ -84,9 +102,9 @@ export function AxisPicker({
             onChange(next === y ? { x: next, y: x } : { x: next, y })
           }}
         >
-          {AXIS_IDS.map((id) => (
+          {offered.map((id) => (
             <option key={id} value={id}>
-              {AXES[id].label}
+              {optionLabel(id)}
             </option>
           ))}
         </select>
@@ -100,9 +118,9 @@ export function AxisPicker({
             onChange(next === x ? { x: y, y: next } : { x, y: next })
           }}
         >
-          {AXIS_IDS.map((id) => (
+          {offered.map((id) => (
             <option key={id} value={id}>
-              {AXES[id].label}
+              {optionLabel(id)}
             </option>
           ))}
         </select>
@@ -115,6 +133,17 @@ export function Footer() {
   return (
     <footer className="footer">
       <p>
+        Meanings and many of the Arabic forms are quoted from{' '}
+        <a href="https://muslimnames.com" rel="noopener nofollow">muslimnames.com</a>,{' '}
+        <a href="https://www.muslimname.info" rel="noopener nofollow">muslimname.info</a>,{' '}
+        <a href="https://www.searchtruth.com/baby_names/names.php" rel="noopener nofollow">searchtruth.com</a>,{' '}
+        <a href="https://humanappeal.org.uk/news/2026/03/most-popular-muslim-baby-names" rel="noopener nofollow">Human Appeal</a>{' '}
+        and{' '}
+        <a href="https://earabiclearning.com/blog/2025/06/islamic-baby-girl-names/" rel="noopener nofollow">eArabic Learning</a>.
+        Each entry links the sites it came from; where they disagree, the page
+        says so rather than picking a winner.
+      </p>
+      <p>
         Name roster and Arabic forms from{' '}
         <a href="https://www.wikidata.org" rel="noopener">
           Wikidata
@@ -124,7 +153,7 @@ export function Footer() {
           Wiktionary
         </a>{' '}
         (CC BY-SA 4.0). Meanings are checked against Lane’s <em>Arabic-English
-        Lexicon</em> and Hans Wehr before publication.
+        Lexicon</em> and Hans Wehr before an entry is marked as verified.
       </p>
       <p>
         Where scholars differ on a name, this site says so and does not take a

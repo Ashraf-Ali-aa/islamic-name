@@ -16,6 +16,21 @@ const NOTE_LABEL: Record<Note['kind'], string> = {
 
 const SPRING = { type: 'spring', stiffness: 420, damping: 40 } as const
 
+/**
+ * Where to point a source that has no page about this specific name — an
+ * article or an A–Z listing. Linking the publisher is honest; linking page 5 of
+ * the letter M and calling it a citation is not.
+ */
+const SITE_HOME: Record<string, string> = {
+  'searchtruth.com': 'https://www.searchtruth.com/baby_names/names.php',
+  'humanappeal.org.uk':
+    'https://humanappeal.org.uk/news/2026/03/most-popular-muslim-baby-names',
+  'earabiclearning.com':
+    'https://earabiclearning.com/blog/2025/06/islamic-baby-girl-names/',
+  'muslimname.info': 'https://www.muslimname.info',
+  'muslimnames.com': 'https://muslimnames.com',
+}
+
 // Order matters: the note that changes whether you'd use the name at all goes
 // first. Notes live in the card only — there is no marker on the plane point —
 // so their position inside the card is doing all the work of being seen.
@@ -138,7 +153,7 @@ export function NameCard({
 
       <div className="meaning">
         <p className="meaning-short">{name.meaning.short}</p>
-        <p className="meaning-long">{name.meaning.long}</p>
+        {name.meaning.long && <p className="meaning-long">{name.meaning.long}</p>}
       </div>
 
       <div className="chips">
@@ -148,7 +163,7 @@ export function NameCard({
         >
           {CATEGORIES[name.category as CategoryId].label}
         </span>
-        <span className="chip">{ORIGIN_LABEL[name.origin]}</span>
+        {name.origin && <span className="chip">{ORIGIN_LABEL[name.origin]}</span>}
         {name.root && (
           <span className="chip chip-root" title={`Root ${name.root.latin}`}>
             {name.root.letters.join(' ')}
@@ -165,6 +180,21 @@ export function NameCard({
           {note.text}
         </p>
       ))}
+
+      {name.sources.scrapedFrom.length > 0 && name.sources.verifiedAgainst.length === 0 && (
+        <p className="attribution">
+          <span className="note-kind">Meaning as given by</span>
+          {name.sources.scrapedFrom.map((s, i) => (
+            <span key={s.site}>
+              {i > 0 && ', '}
+              <a href={s.url ?? SITE_HOME[s.site] ?? `https://${s.site}`} rel="noopener nofollow" target="_blank">
+                {s.site}
+              </a>
+            </span>
+          ))}
+          . Not yet checked against a lexicon.
+        </p>
+      )}
 
       <div className="actions">
         <button onClick={() => toggle(name.slug)} aria-pressed={saved}>

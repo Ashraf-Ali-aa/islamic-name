@@ -3,7 +3,7 @@ import { Header, AxisPicker } from '~/components/Chrome'
 import { Plane } from '~/components/Plane'
 import { Sheet } from '~/components/Sheet'
 import { NameCard } from '~/components/NameCard'
-import { dataset, namesFor, getName } from '~/lib/dataset'
+import { dataset, namesFor, getName, namesOnPlane, axisCoverage } from '~/lib/dataset'
 import { validateExploreSearch, type ExploreSearch } from '~/lib/url-state'
 import type { AxisId } from '~/lib/axes'
 
@@ -22,7 +22,11 @@ const PEEK = 232
 function Explore() {
   const search = Route.useSearch() as ExploreSearch
   const navigate = useNavigate({ from: '/explore' })
-  const names = namesFor(search.g)
+  const all = namesFor(search.g)
+  // Only names scored on both chosen axes can be placed; the rest are not
+  // plotted at 0.5 as a stand-in, because a point in the middle is a claim.
+  const names = namesOnPlane(all, search.x, search.y)
+  const coverage = axisCoverage(all)
   const selected = search.n ? getName(search.n) : undefined
 
   // A selection that is not on this plane (a boy's name with ?g=girl, or a stale
@@ -51,9 +55,11 @@ function Explore() {
           onSelect={(n) => setSearch({ n })}
         />
         <p className="plane-hint">
-          {valid
-            ? 'Dashed lines mark related names — tap one to move there'
-            : 'Tap anywhere to find the nearest name'}
+          {names.length === 0
+            ? 'No names are scored on both of these criteria yet — pick another pair'
+            : valid
+              ? 'Dashed lines mark related names — tap one to move there'
+              : `Tap anywhere to find the nearest name — ${names.length} of ${all.length} shown`}
         </p>
       </div>
 
@@ -61,6 +67,8 @@ function Explore() {
         <AxisPicker
           x={search.x}
           y={search.y}
+          coverage={coverage}
+          total={all.length}
           onChange={({ x, y }: { x: AxisId; y: AxisId }) => setSearch({ x, y })}
         />
       </div>

@@ -7,10 +7,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "data:scrape": "node --experimental-strip-types scripts/0-scrape-sites.ts",
     "data:roster": "node --experimental-strip-types scripts/1-fetch-roster.ts",
     "data:etymology": "node --experimental-strip-types scripts/2-fetch-etymology.ts",
     "data:enrich": "node --experimental-strip-types scripts/3-enrich.ts",
     "data:embed": "node --experimental-strip-types scripts/4-embed.ts",
+    "data:scraped": "node --experimental-strip-types scripts/6-scraped-candidates.ts",
     "data:build": "node --experimental-strip-types scripts/5-build-dataset.ts",
     "data:queue": "node --experimental-strip-types scripts/review-queue.ts"
   },

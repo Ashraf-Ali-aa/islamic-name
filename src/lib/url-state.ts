@@ -10,8 +10,11 @@ export interface ExploreSearch {
   n?: string
 }
 
+// Both defaults must be axes the whole corpus is scored on, or the first thing
+// a visitor sees is an empty plane. `era` is scored only where a model or a
+// human supplied it, so it is not a safe default.
 const DEFAULT_X: AxisId = 'pronounceability'
-const DEFAULT_Y: AxisId = 'era'
+const DEFAULT_Y: AxisId = 'tone'
 
 /**
  * Every view is linkable: gender, both axes and the selection all live in the

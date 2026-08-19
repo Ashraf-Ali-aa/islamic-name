@@ -56,13 +56,16 @@ provider configured at all.
 
 ### Verification
 
-Meanings are drafted by a model and are **not publishable until a human has
-checked them** against Lane's *Arabic-English Lexicon* and Hans Wehr. The
-pipeline enforces this: `npm run data:build` ships only entries with
-`verified: true`. `ALLOW_UNVERIFIED=1` exists for local UI work and is
-**refused when `CI=true`**, so a draft cannot reach production. When a bundle
-does contain drafts, the app shows a banner on every screen and stops claiming
-its entries are checked.
+No meaning on this site has been checked against Lane's *Arabic-English
+Lexicon* or Hans Wehr yet. `verified: true` is set by a human, one entry at a
+time, and by nothing else.
+
+`npm run data:build` ships an entry only if it is **verified** or
+**attributed** — carrying the named sources its meaning was quoted from, which
+the card prints. A model draft with neither is refused. `ALLOW_UNVERIFIED=1`
+lifts that for local UI work and is **refused when `CI=true`**, so it cannot
+reach production. While the bundle contains anything unverified the app shows a
+banner on every screen and stops claiming its entries are checked.
 
 Names are flagged, not excluded. Where a name is one of the divine names, the
 entry says so and points at the correct `Abd al-` form. Where scholars differ,
@@ -74,6 +77,8 @@ Every step writes a committed JSON file, so enrichment is reviewed as an
 ordinary diff and the site build is deterministic, offline, and needs no API key.
 
 ```
+npm run data:scrape      # five name sites  → data/scraped.json     (attributed)
+npm run data:scraped     # score + filter   → data/scraped-candidates.json
 npm run data:roster      # Wikidata SPARQL  → data/roster.json      (CC0)
 npm run data:etymology   # Wiktionary       → data/etymology.json   (CC BY-SA)
 npm run data:enrich      # Claude           → data/candidates.json  (DRAFTS)
@@ -86,13 +91,65 @@ npm run data:queue       # what to review next
 `data:embed` needs `VOYAGE_API_KEY` and is safe to skip — Anthropic has no
 embeddings endpoint, which is why this step uses a different provider.
 
-### Why not scrape
+### The scraped corpus
 
-Baby-name sites copy each other, so finding the same meaning on five sites means
-finding one source five times. Their meaning text is also authored prose, which
-is the part that would actually be copied. Wikidata is CC0 and structured;
-Wiktionary is CC BY-SA and carries real etymologies and root letters. Both are
-attributed in the site footer.
+The bulk of the shipped names come from five name sites, crawled by
+`npm run data:scrape`:
+
+| Source | What it gives | Rows |
+| --- | --- | --- |
+| muslimnames.com | Latin, **Arabic**, meaning, gender | 14,564 |
+| muslimname.info | Latin, meaning, gender | 3,582 |
+| searchtruth.com | Latin, meaning, gender | 3,311 |
+| humanappeal.org.uk | one article, meanings by section | 59 |
+| earabiclearning.com | one article, girls' names | 81 |
+
+21,597 rows dedupe to 13,958 distinct names, of which 3,515 are attested by more
+than one site. Only names an **Arabic form** could be found for are shippable,
+which in practice means muslimnames.com had to be one of the sources.
+
+The crawler only ever requests those five hosts — the URL list is computed up
+front from known path patterns and no link on any page is followed, so an ad or
+an outbound link cannot pull the crawl elsewhere. Pages are cached to
+`data/.scrape-cache/` (gitignored) so re-parsing costs no traffic.
+
+**What this data is not.** Baby-name sites copy each other, so agreement across
+five of them can be one source counted five times. Their meanings carry no
+citation, and some are plainly wrong — the corpus has Hira glossed as حيرة
+(confusion) where the cave is حراء. Nothing here has been near a lexicon.
+
+**What makes it publishable anyway.** Every entry carries the sites its meaning
+came from, and the card prints them: *"Meaning as given by muslimnames.com,
+muslimname.info. Not yet checked against a lexicon."* That is a weaker claim
+than the site otherwise makes, and an honest one. `data:build` will ship an
+entry that is `verified` **or** attributed, and nothing else — a model draft
+with no attribution is still refused.
+
+### Why the axes are sparse
+
+A scraped row is a spelling, an Arabic form and a gloss. From that,
+`scripts/lib/heuristics.ts` derives `pronounceability`, `syllableWeight` and
+`sound` (functions of the spelling) and `tone` (a weighted mean over the
+vocabulary the gloss uses). It derives **no `era` score at all**, because
+whether a name is attested among the first generations or coined last decade is
+a historical fact about the name, not a property of its letters.
+
+So `axes` is a sparse map. A name is simply absent from any plane using an axis
+it has no score for, the axis picker labels how many names each axis covers, and
+an axis nothing is scored on is not offered. The alternative — defaulting the
+unscored to 0.5 — draws a hard line of hundreds of points across the plane and
+asserts they share a property they merely share our ignorance of.
+
+This is a floor, not a ceiling: `npm run data:enrich` overwrites heuristic
+scores with model scores wherever it runs.
+
+### Why heuristic scores are legitimate here
+
+The plane plots **percentile rank**, not raw score (see `src/lib/layout.ts`), so
+only the ordering these functions produce is ever visible. A function of the
+spelling can rank names by how many unfamiliar graphemes they carry; it cannot
+tell you true difficulty, and it does not claim to. Checked against the frozen
+rubric anchors, the ordering holds: Sara 0.96 > Yusuf 0.92 > Khadija 0.78.
 
 Getting from "Arabic given names on Wikidata" to a usable roster took four
 filters, each added because of something the data actually did:

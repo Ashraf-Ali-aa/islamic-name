@@ -45,11 +45,16 @@ function NameList() {
           (n.root?.latin.toLowerCase().includes(q) ?? false)
         )
       })
-      .sort((a, b) =>
-        sort === 'alpha'
-          ? primarySpelling(a).localeCompare(primarySpelling(b))
-          : b.axes[sort] - a.axes[sort],
-      )
+      .sort((a, b) => {
+        if (sort === 'alpha') return primarySpelling(a).localeCompare(primarySpelling(b))
+        // Names with no score on this axis fall to the bottom rather than
+        // sorting as if they scored zero.
+        const x = a.axes[sort]
+        const y = b.axes[sort]
+        if (typeof x !== 'number') return typeof y === 'number' ? 1 : 0
+        if (typeof y !== 'number') return -1
+        return y - x
+      })
   }, [query, sort, gender])
 
   return (
@@ -60,7 +65,7 @@ function NameList() {
         <p className="lede">
           {dataset.names.length} names
           {dataset.unverified
-            ? ', drafted but not yet checked against a lexicon'
+            ? ', quoted from name sites and not yet checked against a lexicon'
             : ', each checked against a lexicon before publication'}
           . Search by spelling, meaning, Arabic or root.
         </p>
