@@ -26,7 +26,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ROOT, log, writeJson } from './lib/io.ts'
-import { fromBuckwalter, bare } from './lib/buckwalter.ts'
+import { fromBuckwalter, bare, expandShadda } from './lib/buckwalter.ts'
 
 const XML_DIR = resolve(ROOT, 'data/.lane-cache')
 const OUT = resolve(ROOT, 'data/lexicon.json')
@@ -125,10 +125,16 @@ function main() {
     for (const div of xml.matchAll(/<div2\b([^>]*)>([\s\S]*?)<\/div2>/g)) {
       const rootKey = div[1]!.match(/\bn="([^"]*)"/)?.[1]
       if (!rootKey) continue
-      const rootArabic = fromBuckwalter(rootKey)
+      // Shadda first: a geminate root is written with one and would otherwise
+      // arrive two letters long and be dropped as an alphabet article.
+      const rootArabic = expandShadda(fromBuckwalter(rootKey))
       // Single letters are the alphabet articles, not roots.
-      const letters = [...bare(rootArabic)]
+      let letters = [...bare(rootArabic)]
       if (letters.length < 2 || letters.length > 4) continue
+      // Lane files a geminate root under its two distinct letters — ح ب for
+      // ح ب ب — which is the classical convention. Written out, so that Habiba
+      // and Bilal can find a three-letter root like every other name.
+      if (letters.length === 2) letters = [letters[0]!, letters[1]!, letters[1]!]
 
       for (const entry of div[2]!.matchAll(/<entryFree\b[^>]*>([\s\S]*?)<\/entryFree>/g)) {
         const body = entry[1]!

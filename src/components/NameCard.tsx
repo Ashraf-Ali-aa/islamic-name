@@ -165,8 +165,20 @@ export function NameCard({
         </span>
         {name.origin && <span className="chip">{ORIGIN_LABEL[name.origin]}</span>}
         {name.root && (
-          <span className="chip chip-root" title={`Root ${name.root.latin}`}>
+          <span
+            className="chip chip-root"
+            data-derived={name.root.source === 'derived' || undefined}
+            title={
+              name.root.source === 'lane'
+                ? `Root ${name.root.latin}, as given by Lane’s Lexicon`
+                : `Root ${name.root.latin}, derived from the spelling and matched against roots attested in Lane’s Lexicon`
+            }
+          >
             {name.root.letters.join(' ')}
+            {name.root.source === 'derived' && <span aria-hidden="true">?</span>}
+            <span className="sr-only">
+              {name.root.source === 'lane' ? ' root, attested' : ' root, derived from the spelling'}
+            </span>
           </span>
         )}
         <button className="chip" onClick={toggleHarakat} aria-pressed={showHarakat}>
@@ -242,7 +254,9 @@ export function NameCard({
       {neighbours.length > 0 && (
         <div className="neighbours">
           <p className="section-title">
-            {name.root ? `Related — some share the root ${name.root.latin}` : 'Related names'}
+            {name.root
+              ? `Related — some share the root ${name.root.latin}`
+              : 'Related names'}
           </p>
           <div className="neighbour-list">
             {neighbours.map((n) => {

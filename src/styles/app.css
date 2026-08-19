@@ -599,3 +599,23 @@ a { color: inherit; }
   color: var(--accent);
   font-size: 0.85em;
 }
+
+/* A derived root is a weaker claim than one Lane states, so it does not get to
+   look identical. The trailing "?" and the dashed edge are the whole signal —
+   hovering gives the full explanation, and a screen reader is told outright. */
+.chip-root[data-derived] {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

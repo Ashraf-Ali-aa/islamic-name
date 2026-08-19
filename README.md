@@ -150,9 +150,9 @@ states, which the card renders differently:
 
 | State | Count | What the page shows |
 | --- | --- | --- |
-| **Agrees** | 202 | Lane's definition, cited, under his headword. Gains Lane's root. Marked as checked. |
-| **Differs** | 496 | Both readings, side by side, saying they differ. No winner declared. |
-| **Absent** | 1,102 | Unchanged: quoted from name sites, labelled unchecked. |
+| **Agrees** | 210 | Lane's definition, cited, under his headword. Gains Lane's root. Marked as checked. |
+| **Differs** | 505 | Both readings, side by side, saying they differ. No winner declared. |
+| **Absent** | 1,085 | Unchanged: quoted from name sites, labelled unchecked. |
 
 Agreement means Lane's definition shares content vocabulary with the sites'.
 Two independent sources agreeing on **both** the spelling and the sense is
@@ -170,10 +170,41 @@ Nothing automated sets it. What the check establishes is narrower and labelled
 as such: the meaning has been checked against a lexicon, and here is what the
 lexicon says.
 
-**Side effect worth naming:** the 202 corroborated names gained a real
-triliteral root, which was `null` for every scraped name before. Root carries
-0.5 of the similarity blend, so the strongest signal in the whole design was
-dead weight for the scraped corpus until this step existed.
+### Roots
+
+Root carries 0.5 of the similarity blend — it is the strongest signal in the
+design, and it was `null` for every scraped name. It now comes from two places:
+
+- **210 stated by Lane.** Where his entry corroborates the meaning, his root
+  comes with it.
+- **1,114 derived from the spelling.** Not affix-stripping: a blind stemmer
+  returns three letters for any word, including names that have no Arabic root.
+  Instead each candidate root is checked against the **4,310 roots Lane
+  attests**, and is only proposed if the letters the name adds to it are letters
+  Arabic morphology is allowed to add.
+
+Measured against the names whose root Lane states outright: **97% of the derived
+roots are the one Lane gives**, with the extractor abstaining on 15%. It abstains
+because some cases have no answer — أميرة is أ م ر with the alif inside the root,
+أيمن is ي م ن with the alif a prefix, and the two are surface-identical. A
+missing root is a gap; a wrong one is a false claim. Derived roots render with a
+dashed chip and a trailing `?` so the two kinds are never confused.
+
+**476 names still have no root, and that is the correct answer.** Ibrahim,
+Maryam and Yusuf are Hebrew; Arabic grammarians class such names as أعجمي,
+outside the root system entirely. Manufacturing three letters for them would be
+a claim about morphology that is simply untrue.
+
+Two bugs surfaced while doing this, both of which had been silently costing
+whole classes of name:
+
+- Lane files geminate roots under their two distinct letters — ح ب for ح ب ب —
+  so every geminate root was being dropped as an alphabet article. That was the
+  root of Habiba, Bilal, Hubb and several hundred others.
+- muslimnames.com publishes **لتي** as the Arabic for Lina, Noor, Hamza and 39
+  other unrelated names. The Arabic is now checked against the Latin spelling,
+  Wikidata's form is preferred where it has one (76 names), and the rest are
+  dropped rather than shown with the wrong Arabic.
 
 ### Why the axes are sparse
 

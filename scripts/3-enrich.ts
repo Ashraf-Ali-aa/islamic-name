@@ -175,9 +175,9 @@ async function main() {
       const ety = etymology.get(source.slug)
       // A sourced root always wins over a proposed one.
       const root = ety?.root
-        ? ety.root
+        ? { ...ety.root, source: 'lane' as const }
         : draft.rootLetters.length >= 2
-          ? { letters: draft.rootLetters, latin: draft.rootLetters.join('-') }
+          ? { letters: draft.rootLetters, latin: draft.rootLetters.join('-'), source: 'derived' as const }
           : null
 
       byslug.set(source.slug, {

@@ -27,6 +27,18 @@ export function fromBuckwalter(input: string): string {
   return out
 }
 
+/**
+ * Write a shadda out as a doubled letter.
+ *
+ * Lane keys geminate roots with one, so stripping diacritics left them two
+ * letters long and the length filter then discarded them as alphabet articles.
+ * Every geminate root fell out of the inventory that way, taking the roots of
+ * Habiba, Bilal and several hundred others with it.
+ */
+export function expandShadda(arabic: string): string {
+  return arabic.replace(/(.)\u0651/g, '$1$1')
+}
+
 const DIACRITICS = /[ً-ٰٟـ]/g
 
 /**

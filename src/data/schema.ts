@@ -59,7 +59,17 @@ export const NameSchema = z.object({
    * delightful — Muhammad/Ahmad/Hamid/Mahmoud all sit on ح-م-د.
    */
   root: z
-    .object({ letters: z.array(z.string()).min(2).max(4), latin: z.string() })
+    .object({
+      letters: z.array(z.string()).min(2).max(4),
+      latin: z.string(),
+      /**
+       * `lane` — Lane states this root for this headword.
+       * `derived` — matched against Lane's inventory of attested roots from the
+       * spelling alone. Right 95% of the time when it commits to an answer; the
+       * card labels it so a reader knows which kind of claim it is.
+       */
+      source: z.enum(['lane', 'derived']).default('lane'),
+    })
     .nullable(),
 
   gender: z.enum(['boy', 'girl', 'unisex']),

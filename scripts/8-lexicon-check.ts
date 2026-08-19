@@ -31,6 +31,7 @@
 import { resolve } from 'node:path'
 import { ROOT, readJson, writeJson, log } from './lib/io.ts'
 import { bare } from './lib/buckwalter.ts'
+import { buildRootIndex, deriveRoot } from './lib/root.ts'
 import type { Lexicon, LexEntry } from './7-build-lexicon.ts'
 import type { Candidate } from '../src/data/schema.ts'
 
@@ -117,7 +118,15 @@ function main() {
   const candidates = readJson<Candidate[]>(CANDIDATES, [])
   if (!candidates.length) throw new Error('No candidates. Run `npm run data:scraped` first.')
 
+  // Every root Lane attests, as the inventory a derived root must belong to.
+  const attestedRoots = new Set<string>()
+  for (const senses of Object.values(lexicon)) {
+    for (const sense of senses) attestedRoots.add(sense.root.join(''))
+  }
+  const rootIndex = buildRootIndex(attestedRoots)
+
   const counts = { agrees: 0, differs: 0, absent: 0 }
+  const roots = { lane: 0, derived: 0, none: 0 }
 
   for (const c of candidates) {
     const key = bare(c.arabic.plain)
@@ -129,6 +138,7 @@ function main() {
       c.sources.verifiedAgainst = []
       continue
     }
+
 
     // Scored against the SHORT gloss only. Including the long one diluted the
     // ratio — "Mahfuz: preserved, safe" against Lane's "kept, preserved,
@@ -161,15 +171,37 @@ function main() {
 
     if (agrees) {
       counts.agrees++
-      // Lane's root is the real thing, and it is the strongest similarity
-      // signal this project has — it was null for every scraped name until now.
-      c.root = { letters: entry.root, latin: entry.root.join('-') }
+      // Lane's root, stated for this headword. The strongest kind there is.
+      c.root = { letters: entry.root, latin: entry.root.join('-'), source: 'lane' }
       c.sources.verifiedAgainst = [LANE]
     } else {
       counts.differs++
-      // A mismatch may mean the sites mis-transliterated, so the root is not
-      // trusted and the entry is not treated as checked.
+      // A mismatch may mean the sites mis-transliterated, so Lane's root for
+      // this headword is not trusted and the entry is not treated as checked.
       c.sources.verifiedAgainst = []
+    }
+  }
+
+  // Second pass: anything still without a root gets one derived from its
+  // spelling, checked against the roots Lane attests. This is what takes root
+  // coverage from a tenth of the corpus to most of it — and root is half the
+  // similarity blend, so it is also what makes "related names" work for the
+  // scraped entries at all.
+  for (const c of candidates) {
+    if (c.root) {
+      roots.lane++
+      continue
+    }
+    const letters = deriveRoot(c.arabic.plain, rootIndex)
+    if (letters) {
+      c.root = { letters, latin: letters.join('-'), source: 'derived' }
+      roots.derived++
+    } else {
+      // No attested Arabic root fits. Usually correct: names borrowed from
+      // Hebrew, Persian or Turkish are outside the root system, and inventing
+      // three letters for them would be a claim about morphology that is simply
+      // untrue. They keep no root rather than a plausible-looking one.
+      roots.none++
     }
   }
 
@@ -180,7 +212,10 @@ function main() {
   log('lexicon', `${counts.agrees} agree with Lane (${pct(counts.agrees)}) — now lexicon-backed`)
   log('lexicon', `${counts.differs} found in Lane but differing (${pct(counts.differs)})`)
   log('lexicon', `${counts.absent} not in Lane (${pct(counts.absent)}) — still quoted only`)
-  log('lexicon', `${counts.agrees} gained a real root from Lane`)
+  log(
+    'lexicon',
+    `roots: ${roots.lane} stated by Lane, ${roots.derived} derived from spelling, ${roots.none} with none`,
+  )
 }
 
 main()
