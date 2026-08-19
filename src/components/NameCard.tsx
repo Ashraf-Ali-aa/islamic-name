@@ -1,0 +1,212 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { motion, useMotionValue, animate } from 'motion/react'
+import type { IslamicName, Note } from '~/data/schema'
+import { CATEGORIES, categoryColor, type CategoryId } from '~/lib/axes'
+import { ORIGIN_LABEL, neighboursOf, primarySpelling } from '~/lib/dataset'
+import { useShortlist } from '~/lib/shortlist'
+import { useHarakat } from '~/lib/harakat'
+
+const NOTE_LABEL: Record<Note['kind'], string> = {
+  'requires-abd-prefix': 'How this name is used',
+  'scholarly-disagreement': 'Scholars differ',
+  'cross-language': 'In other languages',
+  usage: 'Usage',
+}
+
+// Order matters: the note that changes whether you'd use the name at all goes
+// first. Notes live in the card only — there is no marker on the plane point —
+// so their position inside the card is doing all the work of being seen.
+const NOTE_ORDER: Note['kind'][] = [
+  'requires-abd-prefix',
+  'scholarly-disagreement',
+  'cross-language',
+  'usage',
+]
+
+export function NameCard({
+  name,
+  onSelectNeighbour,
+}: {
+  name: IslamicName
+  /** Absent on the standalone per-name page, where neighbours are links. */
+  onSelectNeighbour?: (slug: string) => void
+}) {
+  const [variant, setVariant] = useState(0)
+  const { has, toggle } = useShortlist()
+  const { show: showHarakat, toggle: toggleHarakat } = useHarakat()
+  const viewport = useRef<HTMLDivElement>(null)
+  const dragX = useMotionValue(0)
+  const [width, setWidth] = useState(0)
+
+  const spellings = name.spellings
+  const count = spellings.length
+
+  // Reset to the first spelling when the name changes, or a 4-variant name
+  // followed by a 1-variant name would land on an index that does not exist.
+  useEffect(() => {
+    setVariant(0)
+    dragX.set(0)
+  }, [name.slug, dragX])
+
+  useEffect(() => {
+    const el = viewport.current
+    if (!el) return
+    const ro = new ResizeObserver(([entry]) => setWidth(entry?.contentRect.width ?? 0))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const controls = animate(dragX, -variant * width, {
+      type: 'spring',
+      stiffness: 420,
+      damping: 40,
+    })
+    return () => controls.stop()
+  }, [variant, width, dragX])
+
+  const goto = (next: number) => setVariant(Math.max(0, Math.min(count - 1, next)))
+
+  const notes = [...name.notes].sort(
+    (a, b) => NOTE_ORDER.indexOf(a.kind) - NOTE_ORDER.indexOf(b.kind),
+  )
+  const neighbours = neighboursOf(name.slug)
+  const saved = has(name.slug)
+
+  return (
+    <>
+      <div className="variant-viewport" ref={viewport}>
+        <motion.div
+          className="variant-track"
+          style={{ x: dragX }}
+          drag={count > 1 ? 'x' : false}
+          dragConstraints={{ left: -(count - 1) * width, right: 0 }}
+          dragElastic={0.12}
+          onDragEnd={(_, info) => {
+            // Velocity as well as distance, so a quick flick counts even when it
+            // covers only a little ground.
+            const throw_ = info.offset.x + info.velocity.x * 0.12
+            const steps = Math.round(-throw_ / Math.max(width, 1))
+            goto(variant + steps)
+          }}
+        >
+          {spellings.map((spelling) => (
+            <div className="variant-slide" key={spelling.latin}>
+              <h2 className="latin">{spelling.latin}</h2>
+              <p className="arabic" lang="ar" dir="rtl">
+                {showHarakat ? name.arabic.vowelled : name.arabic.plain}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {count > 1 && (
+        <>
+          <div className="variant-dots" role="tablist" aria-label="Spellings">
+            {spellings.map((s, i) => (
+              <button
+                key={s.latin}
+                role="tab"
+                aria-current={i === variant}
+                aria-label={s.latin}
+                onClick={() => goto(i)}
+              />
+            ))}
+          </div>
+          <p className="variant-caption">
+            {count} ways to write it — swipe to compare
+          </p>
+        </>
+      )}
+
+      <div className="meaning">
+        <p className="meaning-short">{name.meaning.short}</p>
+        <p className="meaning-long">{name.meaning.long}</p>
+      </div>
+
+      <div className="chips">
+        <span
+          className="chip"
+          style={{ color: categoryColor(name.category as CategoryId) }}
+        >
+          {CATEGORIES[name.category as CategoryId].label}
+        </span>
+        <span className="chip">{ORIGIN_LABEL[name.origin]}</span>
+        {name.root && (
+          <span className="chip chip-root" title={`Root ${name.root.latin}`}>
+            {name.root.letters.join(' ')}
+          </span>
+        )}
+        <button className="chip" onClick={toggleHarakat} aria-pressed={showHarakat}>
+          {showHarakat ? 'Hide harakat' : 'Show harakat'}
+        </button>
+      </div>
+
+      {notes.map((note, i) => (
+        <p className="note" key={`${note.kind}-${i}`}>
+          <span className="note-kind">{NOTE_LABEL[note.kind]}</span>
+          {note.text}
+        </p>
+      ))}
+
+      <div className="actions">
+        <button onClick={() => toggle(name.slug)} aria-pressed={saved}>
+          {saved ? 'On your shortlist' : 'Add to shortlist'}
+        </button>
+        {/* Only offered from the sheet — on the name's own page it links to itself. */}
+        {onSelectNeighbour && (
+          <Link to="/name/$slug" params={{ slug: name.slug }}>
+            Full page
+          </Link>
+        )}
+      </div>
+
+      {neighbours.length > 0 && (
+        <div className="neighbours">
+          <p className="section-title">
+            {name.root ? `Related — some share the root ${name.root.latin}` : 'Related names'}
+          </p>
+          <div className="neighbour-list">
+            {neighbours.map((n) => {
+              const sameRoot =
+                n.root && name.root && n.root.letters.join('') === name.root.letters.join('')
+              const body = (
+                <>
+                  <span
+                    className="neighbour-dot"
+                    style={{ background: categoryColor(n.category as CategoryId) }}
+                  />
+                  <span className="neighbour-name">
+                    {primarySpelling(n)}
+                    <br />
+                    <span className="neighbour-why">
+                      {sameRoot ? `Shares the root ${n.root!.latin}` : n.meaning.short}
+                    </span>
+                  </span>
+                  <span className="neighbour-ar" lang="ar" dir="rtl">
+                    {n.arabic.plain}
+                  </span>
+                </>
+              )
+              return onSelectNeighbour ? (
+                <button
+                  className="neighbour"
+                  key={n.slug}
+                  onClick={() => onSelectNeighbour(n.slug)}
+                >
+                  {body}
+                </button>
+              ) : (
+                <Link className="neighbour" key={n.slug} to="/name/$slug" params={{ slug: n.slug }}>
+                  {body}
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </>
+  )
+}

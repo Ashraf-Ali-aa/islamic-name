@@ -1,0 +1,1221 @@
+[
+  {
+    "slug": "muhammad",
+    "arabic": {
+      "vowelled": "مُحَمَّد",
+      "plain": "محمد"
+    },
+    "spellings": [
+      {
+        "latin": "Muhammad",
+        "commonness": 1
+      },
+      {
+        "latin": "Mohammed",
+        "commonness": 0.9
+      },
+      {
+        "latin": "Mohammad",
+        "commonness": 0.7
+      },
+      {
+        "latin": "Muhammed",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Praised, worthy of praise",
+      "long": "The passive participle of the root ḥ-m-d, \"to praise\" — one who is repeatedly praised. The name of the Prophet."
+    },
+    "root": {
+      "letters": [
+        "ح",
+        "م",
+        "د"
+      ],
+      "latin": "ḥ-m-d"
+    },
+    "gender": "boy",
+    "category": "devotion",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.72,
+      "syllableWeight": 0.55,
+      "era": 0.05,
+      "tone": 0.2,
+      "sound": 0.5
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5837762",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%85%D8%AD%D9%85%D8%AF",
+      "verifiedAgainst": []
+    },
+    "prominence": 15.705659098705038,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "ahmad",
+    "arabic": {
+      "vowelled": "أَحْمَد",
+      "plain": "أحمد"
+    },
+    "spellings": [
+      {
+        "latin": "Ahmad",
+        "commonness": 1
+      },
+      {
+        "latin": "Ahmed",
+        "commonness": 0.85
+      }
+    ],
+    "meaning": {
+      "short": "Most praiseworthy",
+      "long": "The elative of the root ḥ-m-d — more or most praised. Shares its root with Muhammad, Hamid and Mahmoud."
+    },
+    "root": {
+      "letters": [
+        "ح",
+        "م",
+        "د"
+      ],
+      "latin": "ḥ-m-d"
+    },
+    "gender": "boy",
+    "category": "devotion",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.85,
+      "syllableWeight": 0.35,
+      "era": 0.08,
+      "tone": 0.25,
+      "sound": 0.45
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q406294",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF",
+      "verifiedAgainst": []
+    },
+    "prominence": 14.237877357694401,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "ali",
+    "arabic": {
+      "vowelled": "عَلِيَ",
+      "plain": "علي"
+    },
+    "spellings": [
+      {
+        "latin": "Ali",
+        "commonness": 1
+      },
+      {
+        "latin": "Aly",
+        "commonness": 0.2
+      }
+    ],
+    "meaning": {
+      "short": "High, elevated",
+      "long": "From the root ʿ-l-y, height or elevation. Al-ʿAlī is also a divine attribute; used as a given name it carries the ordinary adjectival sense."
+    },
+    "root": {
+      "letters": [
+        "ع",
+        "ل",
+        "ي"
+      ],
+      "latin": "ʿ-l-y"
+    },
+    "gender": "boy",
+    "category": "virtue",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.95,
+      "syllableWeight": 0.25,
+      "era": 0.1,
+      "tone": 0.35,
+      "sound": 0.3
+    },
+    "notes": [
+      {
+        "kind": "scholarly-disagreement",
+        "text": "Al-ʿAlī is among the names of Allah. Scholars differ on whether the bare adjectival form is affected; it has been in continuous use as a given name since the earliest generation.",
+        "sources": []
+      }
+    ],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q11905003",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B9%D9%84%D9%8A",
+      "verifiedAgainst": []
+    },
+    "prominence": 15.099741185286323,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "ibrahim",
+    "arabic": {
+      "vowelled": "إِبْرَاهِيم",
+      "plain": "إبراهيم"
+    },
+    "spellings": [
+      {
+        "latin": "Ibrahim",
+        "commonness": 1
+      },
+      {
+        "latin": "Ibraheem",
+        "commonness": 0.5
+      },
+      {
+        "latin": "Ebrahim",
+        "commonness": 0.3
+      }
+    ],
+    "meaning": {
+      "short": "The prophet Abraham",
+      "long": "A name of Hebrew origin carried into Arabic through scripture rather than derived from an Arabic root. Borne by the prophet Ibrāhīm."
+    },
+    "root": null,
+    "gender": "boy",
+    "category": "lineage",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.6,
+      "syllableWeight": 0.75,
+      "era": 0.05,
+      "tone": 0.25,
+      "sound": 0.4
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q892211",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85",
+      "verifiedAgainst": []
+    },
+    "prominence": 13.74538204187703,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "yusuf",
+    "arabic": {
+      "vowelled": "يُوسُف",
+      "plain": "يوسف"
+    },
+    "spellings": [
+      {
+        "latin": "Yusuf",
+        "commonness": 1
+      },
+      {
+        "latin": "Yousef",
+        "commonness": 0.8
+      },
+      {
+        "latin": "Yusef",
+        "commonness": 0.5
+      },
+      {
+        "latin": "Youssef",
+        "commonness": 0.6
+      }
+    ],
+    "meaning": {
+      "short": "The prophet Joseph",
+      "long": "Hebrew in origin, \"God increases\". The subject of the twelfth sūra, described there as the most beautiful of stories."
+    },
+    "root": null,
+    "gender": "boy",
+    "category": "lineage",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.75,
+      "syllableWeight": 0.45,
+      "era": 0.08,
+      "tone": 0.3,
+      "sound": 0.35
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17497922",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%8A%D9%88%D8%B3%D9%81",
+      "verifiedAgainst": []
+    },
+    "prominence": 12.256646931493108,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "hamza",
+    "arabic": {
+      "vowelled": "حَمْزَة",
+      "plain": "حمزة"
+    },
+    "spellings": [
+      {
+        "latin": "Hamza",
+        "commonness": 1
+      },
+      {
+        "latin": "Hamzah",
+        "commonness": 0.6
+      }
+    ],
+    "meaning": {
+      "short": "Lion; steadfast",
+      "long": "From ḥ-m-z, sharpness or pungency, and used of a lion. The name of the Prophet’s uncle, killed at Uhud."
+    },
+    "root": {
+      "letters": [
+        "ح",
+        "م",
+        "ز"
+      ],
+      "latin": "ḥ-m-z"
+    },
+    "gender": "boy",
+    "category": "strength",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.7,
+      "syllableWeight": 0.4,
+      "era": 0.12,
+      "tone": 0.7,
+      "sound": 0.75
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q11973868",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%AD%D9%85%D8%B2%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.665087458730515,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "karim",
+    "arabic": {
+      "vowelled": "كَرِيم",
+      "plain": "كريم"
+    },
+    "spellings": [
+      {
+        "latin": "Karim",
+        "commonness": 1
+      },
+      {
+        "latin": "Kareem",
+        "commonness": 0.9
+      }
+    ],
+    "meaning": {
+      "short": "Generous, noble",
+      "long": "From k-r-m, generosity and nobility of character. Al-Karīm is a divine attribute; the adjectival form is in ordinary use."
+    },
+    "root": {
+      "letters": [
+        "ك",
+        "ر",
+        "م"
+      ],
+      "latin": "k-r-m"
+    },
+    "gender": "boy",
+    "category": "virtue",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.9,
+      "syllableWeight": 0.4,
+      "era": 0.3,
+      "tone": 0.5,
+      "sound": 0.4
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q1729369",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%83%D8%B1%D9%8A%D9%85",
+      "verifiedAgainst": []
+    },
+    "prominence": 12.86669663438456,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "tariq",
+    "arabic": {
+      "vowelled": "طَارِق",
+      "plain": "طارق"
+    },
+    "spellings": [
+      {
+        "latin": "Tariq",
+        "commonness": 1
+      },
+      {
+        "latin": "Tareq",
+        "commonness": 0.5
+      },
+      {
+        "latin": "Tarek",
+        "commonness": 0.6
+      }
+    ],
+    "meaning": {
+      "short": "One who knocks; the morning star",
+      "long": "From ṭ-r-q, to knock or strike. Al-Ṭāriq is the night-visitor of sūra 86, understood as a piercing star."
+    },
+    "root": {
+      "letters": [
+        "ط",
+        "ر",
+        "ق"
+      ],
+      "latin": "ṭ-r-q"
+    },
+    "gender": "boy",
+    "category": "light",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.68,
+      "syllableWeight": 0.4,
+      "era": 0.2,
+      "tone": 0.45,
+      "sound": 0.7
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q19967568",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B7%D8%A7%D8%B1%D9%82",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.016146370675067,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "bilal",
+    "arabic": {
+      "vowelled": "بِلَال",
+      "plain": "بلال"
+    },
+    "spellings": [
+      {
+        "latin": "Bilal",
+        "commonness": 1
+      },
+      {
+        "latin": "Belal",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Moisture; that which wets the throat",
+      "long": "From b-l-l. Bilāl ibn Rabāḥ, the first muezzin, gives the name its standing."
+    },
+    "root": null,
+    "gender": "boy",
+    "category": "nature",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.85,
+      "syllableWeight": 0.4,
+      "era": 0.15,
+      "tone": 0.4,
+      "sound": 0.5
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q16274743",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%A8%D9%84%D8%A7%D9%84",
+      "verifiedAgainst": []
+    },
+    "prominence": 9.711842668281289,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "rahman",
+    "arabic": {
+      "vowelled": "رَحْمَٰن",
+      "plain": "رحمن"
+    },
+    "spellings": [
+      {
+        "latin": "Rahman",
+        "commonness": 1
+      },
+      {
+        "latin": "Rehman",
+        "commonness": 0.6
+      }
+    ],
+    "meaning": {
+      "short": "The Most Merciful",
+      "long": "Ar-Raḥmān, from r-ḥ-m, is a name of Allah used in the Qur’an as an alternative to the divine name itself."
+    },
+    "root": {
+      "letters": [
+        "ر",
+        "ح",
+        "م"
+      ],
+      "latin": "r-ḥ-m"
+    },
+    "gender": "boy",
+    "category": "devotion",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.78,
+      "syllableWeight": 0.45,
+      "era": 0.05,
+      "tone": 0.02,
+      "sound": 0.5
+    },
+    "notes": [
+      {
+        "kind": "requires-abd-prefix",
+        "text": "Ar-Raḥmān is a name of Allah and is not used bare as a given name. The correct form is Abd al-Rahman — servant of the Most Merciful.",
+        "sources": []
+      }
+    ],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q21069187",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B1%D8%AD%D9%85%D9%86",
+      "verifiedAgainst": []
+    },
+    "prominence": 8.890135107818843,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "abdullah",
+    "arabic": {
+      "vowelled": "عَبْد اللّٰه",
+      "plain": "عبد الله"
+    },
+    "spellings": [
+      {
+        "latin": "Abdullah",
+        "commonness": 1
+      },
+      {
+        "latin": "Abdallah",
+        "commonness": 0.6
+      },
+      {
+        "latin": "Abdulla",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Servant of God",
+      "long": "The construct ʿabd + Allāh. Reported as among the names most beloved to God, and the name of the Prophet’s father."
+    },
+    "root": null,
+    "gender": "boy",
+    "category": "devotion",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.62,
+      "syllableWeight": 0.8,
+      "era": 0.05,
+      "tone": 0.02,
+      "sound": 0.45
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q307578",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%84%D9%87",
+      "verifiedAgainst": []
+    },
+    "prominence": 14.277376793243207,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "fatima",
+    "arabic": {
+      "vowelled": "فَاطِمَة",
+      "plain": "فاطمة"
+    },
+    "spellings": [
+      {
+        "latin": "Fatima",
+        "commonness": 1
+      },
+      {
+        "latin": "Fatimah",
+        "commonness": 0.8
+      },
+      {
+        "latin": "Fatema",
+        "commonness": 0.3
+      }
+    ],
+    "meaning": {
+      "short": "One who weans",
+      "long": "From f-ṭ-m, to wean. The name of the Prophet’s daughter."
+    },
+    "root": {
+      "letters": [
+        "ف",
+        "ط",
+        "م"
+      ],
+      "latin": "f-ṭ-m"
+    },
+    "gender": "girl",
+    "category": "lineage",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.82,
+      "syllableWeight": 0.55,
+      "era": 0.05,
+      "tone": 0.4,
+      "sound": 0.35
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q221839",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%81%D8%A7%D8%B7%D9%85%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 12.009254519383513,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "khadija",
+    "arabic": {
+      "vowelled": "خَدِيجَة",
+      "plain": "خديجة"
+    },
+    "spellings": [
+      {
+        "latin": "Khadija",
+        "commonness": 1
+      },
+      {
+        "latin": "Khadijah",
+        "commonness": 0.8
+      },
+      {
+        "latin": "Kadija",
+        "commonness": 0.2
+      }
+    ],
+    "meaning": {
+      "short": "Early child",
+      "long": "From kh-d-j. The Prophet’s first wife and the first to accept his message."
+    },
+    "root": {
+      "letters": [
+        "خ",
+        "د",
+        "ج"
+      ],
+      "latin": "kh-d-j"
+    },
+    "gender": "girl",
+    "category": "lineage",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.5,
+      "syllableWeight": 0.6,
+      "era": 0.03,
+      "tone": 0.4,
+      "sound": 0.4
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q6006377",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%AE%D8%AF%D9%8A%D8%AC%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.567231668726757,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "amina",
+    "arabic": {
+      "vowelled": "أَمِينَة",
+      "plain": "أمينة"
+    },
+    "spellings": [
+      {
+        "latin": "Amina",
+        "commonness": 1
+      },
+      {
+        "latin": "Aminah",
+        "commonness": 0.6
+      },
+      {
+        "latin": "Ameena",
+        "commonness": 0.3
+      }
+    ],
+    "meaning": {
+      "short": "Trustworthy, secure",
+      "long": "From ’-m-n, safety and trust — the same root as īmān. The name of the Prophet’s mother."
+    },
+    "root": null,
+    "gender": "girl",
+    "category": "virtue",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.88,
+      "syllableWeight": 0.5,
+      "era": 0.15,
+      "tone": 0.35,
+      "sound": 0.25
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q837521",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%A3%D9%85%D9%8A%D9%86%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 11.152672699683613,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "zaynab",
+    "arabic": {
+      "vowelled": "زَيْنَب",
+      "plain": "زينب"
+    },
+    "spellings": [
+      {
+        "latin": "Zaynab",
+        "commonness": 1
+      },
+      {
+        "latin": "Zainab",
+        "commonness": 0.9
+      },
+      {
+        "latin": "Zeinab",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "A fragrant flowering tree",
+      "long": "Understood as the name of a sweet-smelling desert plant. Borne by a daughter of the Prophet."
+    },
+    "root": null,
+    "gender": "girl",
+    "category": "nature",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.65,
+      "syllableWeight": 0.45,
+      "era": 0.08,
+      "tone": 0.6,
+      "sound": 0.5
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q8722488",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B2%D9%8A%D9%86%D8%A8",
+      "verifiedAgainst": []
+    },
+    "prominence": 8.713417653379183,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "huda",
+    "arabic": {
+      "vowelled": "هُدَى",
+      "plain": "هدى"
+    },
+    "spellings": [
+      {
+        "latin": "Huda",
+        "commonness": 1
+      },
+      {
+        "latin": "Hoda",
+        "commonness": 0.5
+      }
+    ],
+    "meaning": {
+      "short": "Right guidance",
+      "long": "From h-d-y, to guide. Hudā is the guidance the Qur’an describes itself as offering."
+    },
+    "root": {
+      "letters": [
+        "ه",
+        "د",
+        "ي"
+      ],
+      "latin": "h-d-y"
+    },
+    "gender": "girl",
+    "category": "devotion",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.85,
+      "syllableWeight": 0.3,
+      "era": 0.15,
+      "tone": 0.1,
+      "sound": 0.35
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q4273538",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%87%D8%AF%D9%89",
+      "verifiedAgainst": []
+    },
+    "prominence": 8.140315540159985,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "salma",
+    "arabic": {
+      "vowelled": "سَلْمَى",
+      "plain": "سلمى"
+    },
+    "spellings": [
+      {
+        "latin": "Salma",
+        "commonness": 1
+      },
+      {
+        "latin": "Selma",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Safe, unharmed",
+      "long": "From s-l-m, soundness and peace — the root of islām and salām."
+    },
+    "root": {
+      "letters": [
+        "س",
+        "ل",
+        "م"
+      ],
+      "latin": "s-l-m"
+    },
+    "gender": "girl",
+    "category": "virtue",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.92,
+      "syllableWeight": 0.35,
+      "era": 0.25,
+      "tone": 0.4,
+      "sound": 0.3
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q2066617",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B3%D9%84%D9%85%D9%89",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.510613774571024,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "amira",
+    "arabic": {
+      "vowelled": "أَمِيرَة",
+      "plain": "أميرة"
+    },
+    "spellings": [
+      {
+        "latin": "Amira",
+        "commonness": 1
+      },
+      {
+        "latin": "Ameera",
+        "commonness": 0.5
+      }
+    ],
+    "meaning": {
+      "short": "Princess; one who commands",
+      "long": "The feminine of amīr, from ’-m-r, to command."
+    },
+    "root": {
+      "letters": [
+        "ء",
+        "م",
+        "ر"
+      ],
+      "latin": "'-m-r"
+    },
+    "gender": "girl",
+    "category": "strength",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.88,
+      "syllableWeight": 0.5,
+      "era": 0.4,
+      "tone": 0.7,
+      "sound": 0.3
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q695525",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%A3%D9%85%D9%8A%D8%B1%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.791378809888585,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "jamila",
+    "arabic": {
+      "vowelled": "جَمِيلَة",
+      "plain": "جميلة"
+    },
+    "spellings": [
+      {
+        "latin": "Jamila",
+        "commonness": 1
+      },
+      {
+        "latin": "Jameela",
+        "commonness": 0.5
+      }
+    ],
+    "meaning": {
+      "short": "Beautiful",
+      "long": "The feminine of jamīl, from j-m-l, beauty — the root behind jamāl."
+    },
+    "root": {
+      "letters": [
+        "ج",
+        "م",
+        "ل"
+      ],
+      "latin": "j-m-l"
+    },
+    "gender": "girl",
+    "category": "beauty",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.85,
+      "syllableWeight": 0.55,
+      "era": 0.3,
+      "tone": 0.75,
+      "sound": 0.3
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q11927163",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%AC%D9%85%D9%8A%D9%84%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 9.692766521220475,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "zahra",
+    "arabic": {
+      "vowelled": "زَهْرَة",
+      "plain": "زهرة"
+    },
+    "spellings": [
+      {
+        "latin": "Zahra",
+        "commonness": 1
+      },
+      {
+        "latin": "Zahrah",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Blossom; radiant",
+      "long": "From z-h-r, to shine or flower. Az-Zahrāʾ is an epithet of Fāṭima."
+    },
+    "root": {
+      "letters": [
+        "ز",
+        "ه",
+        "ر"
+      ],
+      "latin": "z-h-r"
+    },
+    "gender": "girl",
+    "category": "light",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.8,
+      "syllableWeight": 0.35,
+      "era": 0.15,
+      "tone": 0.55,
+      "sound": 0.45
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q8064727",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B2%D9%87%D8%B1%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.11880052473515,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "yasmin",
+    "arabic": {
+      "vowelled": "يَاسَمِين",
+      "plain": "ياسمين"
+    },
+    "spellings": [
+      {
+        "latin": "Yasmin",
+        "commonness": 1
+      },
+      {
+        "latin": "Yasmine",
+        "commonness": 0.8
+      },
+      {
+        "latin": "Jasmin",
+        "commonness": 0.3
+      }
+    ],
+    "meaning": {
+      "short": "Jasmine",
+      "long": "The flower, borrowed into Arabic from Persian. No Arabic root; its use as a given name is largely modern."
+    },
+    "root": null,
+    "gender": "girl",
+    "category": "nature",
+    "origin": "regional",
+    "axes": {
+      "pronounceability": 0.9,
+      "syllableWeight": 0.5,
+      "era": 0.75,
+      "tone": 0.95,
+      "sound": 0.25
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q4539302",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%8A%D8%A7%D8%B3%D9%85%D9%8A%D9%86",
+      "verifiedAgainst": []
+    },
+    "prominence": 10.799677612703281,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "iman",
+    "arabic": {
+      "vowelled": "إِيمَان",
+      "plain": "إيمان"
+    },
+    "spellings": [
+      {
+        "latin": "Iman",
+        "commonness": 1
+      },
+      {
+        "latin": "Eman",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Faith",
+      "long": "From ’-m-n, the same root as amīna — trust made into belief."
+    },
+    "root": {
+      "letters": [
+        "ء",
+        "م",
+        "ن"
+      ],
+      "latin": "'-m-n"
+    },
+    "gender": "unisex",
+    "category": "devotion",
+    "origin": "quranic",
+    "axes": {
+      "pronounceability": 0.88,
+      "syllableWeight": 0.4,
+      "era": 0.3,
+      "tone": 0.12,
+      "sound": 0.3
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q2456724",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%A5%D9%8A%D9%85%D8%A7%D9%86",
+      "verifiedAgainst": []
+    },
+    "prominence": 9.769956159911606,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "malika",
+    "arabic": {
+      "vowelled": "مَلِكَة",
+      "plain": "ملكة"
+    },
+    "spellings": [
+      {
+        "latin": "Malika",
+        "commonness": 1
+      },
+      {
+        "latin": "Maleeka",
+        "commonness": 0.3
+      }
+    ],
+    "meaning": {
+      "short": "Queen",
+      "long": "The feminine of malik, from m-l-k, to own or rule."
+    },
+    "root": {
+      "letters": [
+        "م",
+        "ل",
+        "ك"
+      ],
+      "latin": "m-l-k"
+    },
+    "gender": "girl",
+    "category": "strength",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.85,
+      "syllableWeight": 0.55,
+      "era": 0.35,
+      "tone": 0.7,
+      "sound": 0.35
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q1933102",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D9%85%D9%84%D9%83%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 9.512442967089195,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "samir",
+    "arabic": {
+      "vowelled": "سَمِير",
+      "plain": "سمير"
+    },
+    "spellings": [
+      {
+        "latin": "Samir",
+        "commonness": 1
+      },
+      {
+        "latin": "Sameer",
+        "commonness": 0.7
+      }
+    ],
+    "meaning": {
+      "short": "Companion in evening conversation",
+      "long": "From s-m-r, to talk together by night — one whose company makes the evening pass."
+    },
+    "root": {
+      "letters": [
+        "س",
+        "م",
+        "ر"
+      ],
+      "latin": "s-m-r"
+    },
+    "gender": "boy",
+    "category": "virtue",
+    "origin": "classical",
+    "axes": {
+      "pronounceability": 0.88,
+      "syllableWeight": 0.4,
+      "era": 0.45,
+      "tone": 0.8,
+      "sound": 0.35
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q1158154",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B3%D9%85%D9%8A%D8%B1",
+      "verifiedAgainst": []
+    },
+    "prominence": 12.633393826726415,
+    "verified": false,
+    "embedding": null
+  },
+  {
+    "slug": "aisha",
+    "arabic": {
+      "vowelled": "عَائِشَة",
+      "plain": "عائشة"
+    },
+    "spellings": [
+      {
+        "latin": "A'isha",
+        "commonness": 1
+      },
+      {
+        "latin": "Aisha",
+        "commonness": 0.95
+      },
+      {
+        "latin": "Ayesha",
+        "commonness": 0.7
+      },
+      {
+        "latin": "Aysha",
+        "commonness": 0.4
+      }
+    ],
+    "meaning": {
+      "short": "Living, alive",
+      "long": "The active participle of ʿ-y-sh, to live. Borne by the Prophet’s wife, a major transmitter of hadith."
+    },
+    "root": {
+      "letters": [
+        "ع",
+        "ي",
+        "ش"
+      ],
+      "latin": "ʿ-y-sh"
+    },
+    "gender": "girl",
+    "category": "virtue",
+    "origin": "hadith",
+    "axes": {
+      "pronounceability": 0.6,
+      "syllableWeight": 0.5,
+      "era": 0.05,
+      "tone": 0.45,
+      "sound": 0.3
+    },
+    "notes": [],
+    "sources": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3607213",
+      "wiktionary": "https://en.wiktionary.org/wiki/%D8%B9%D8%A7%D8%A6%D8%B4%D8%A9",
+      "verifiedAgainst": []
+    },
+    "prominence": 9.891617379965641,
+    "verified": false,
+    "embedding": null
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "name": "islamic-name",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "data:roster": "node --experimental-strip-types scripts/1-fetch-roster.ts",
+    "data:etymology": "node --experimental-strip-types scripts/2-fetch-etymology.ts",
+    "data:enrich": "node --experimental-strip-types scripts/3-enrich.ts",
+    "data:embed": "node --experimental-strip-types scripts/4-embed.ts",
+    "data:build": "node --experimental-strip-types scripts/5-build-dataset.ts",
+    "data:queue": "node --experimental-strip-types scripts/review-queue.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.170.31",
+    "@tanstack/react-start": "^1.168.48",
+    "motion": "^13.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.118.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.2.1"
+  }
+}

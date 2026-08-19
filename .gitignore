@@ -34,3 +34,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+data/.wikitext-cache.json
+
+# build output
+/dist
+/.output
+/.tanstack
+/.nitro
+src/routeTree.gen.ts
