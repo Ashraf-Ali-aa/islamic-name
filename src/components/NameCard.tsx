@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { motion, useMotionValue, animate } from 'motion/react'
 import type { IslamicName, Note } from '~/data/schema'
@@ -13,6 +13,8 @@ const NOTE_LABEL: Record<Note['kind'], string> = {
   'cross-language': 'In other languages',
   usage: 'Usage',
 }
+
+const SPRING = { type: 'spring', stiffness: 420, damping: 40 } as const
 
 // Order matters: the note that changes whether you'd use the name at all goes
 // first. Notes live in the card only — there is no marker on the plane point —
@@ -57,16 +59,26 @@ export function NameCard({
     return () => ro.disconnect()
   }, [])
 
-  useEffect(() => {
-    const controls = animate(dragX, -variant * width, {
-      type: 'spring',
-      stiffness: 420,
-      damping: 40,
-    })
-    return () => controls.stop()
-  }, [variant, width, dragX])
+  // Snapping is driven from here rather than from a `variant` effect: a drag
+  // that ends on the slide it started from leaves `variant` unchanged, so an
+  // effect keyed on it would never fire and the track would stay wherever the
+  // finger let go.
+  const goto = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(count - 1, next))
+      setVariant(clamped)
+      animate(dragX, -clamped * width, SPRING)
+    },
+    [count, width, dragX],
+  )
 
-  const goto = (next: number) => setVariant(Math.max(0, Math.min(count - 1, next)))
+  // Width changes (rotation, sheet resize) re-place the track without a spring —
+  // an animation here would read as drift, not as a swipe.
+  useEffect(() => {
+    dragX.set(-variant * width)
+    // `variant` is deliberately not a dependency: this is a re-measure, not a move.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [width, dragX])
 
   const notes = [...name.notes].sort(
     (a, b) => NOTE_ORDER.indexOf(a.kind) - NOTE_ORDER.indexOf(b.kind),
@@ -83,11 +95,14 @@ export function NameCard({
           drag={count > 1 ? 'x' : false}
           dragConstraints={{ left: -(count - 1) * width, right: 0 }}
           dragElastic={0.12}
+          // Momentum would coast past the snap and fight the spring back to it.
+          dragMomentum={false}
           onDragEnd={(_, info) => {
             // Velocity as well as distance, so a quick flick counts even when it
-            // covers only a little ground.
+            // covers only a little ground. Clamped to one slide per gesture:
+            // without it a hard flick skips past several spellings unread.
             const throw_ = info.offset.x + info.velocity.x * 0.12
-            const steps = Math.round(-throw_ / Math.max(width, 1))
+            const steps = Math.max(-1, Math.min(1, Math.round(-throw_ / Math.max(width, 1))))
             goto(variant + steps)
           }}
         >
