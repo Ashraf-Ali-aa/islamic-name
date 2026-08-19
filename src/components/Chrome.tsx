@@ -1,8 +1,8 @@
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
 import { AXES, AXIS_IDS, type AxisId } from '~/lib/axes'
 import { useShortlist } from '~/lib/shortlist'
 import { dataset } from '~/lib/dataset'
-import type { Gender } from '~/lib/url-state'
+import { DEFAULT_X, DEFAULT_Y, type Gender } from '~/lib/url-state'
 
 /**
  * Shown whenever the bundle contains unchecked drafts. Deliberately not
@@ -22,11 +22,20 @@ export function DraftBanner() {
 export function Header({
   gender,
   onGender,
+  /** Which plane to return to from a page that has no plane of its own. */
+  planeGender = 'boy',
 }: {
   gender?: Gender
   onGender?: (g: Gender) => void
+  planeGender?: Gender
 }) {
   const { slugs } = useShortlist()
+  // On the list itself, a "List" button is a link to the page you are already
+  // on — a dead end, and the only route back was the brand, which returns to the
+  // gender gate rather than the plane you came from. So the control is a toggle.
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const onList = pathname.replace(/\/$/, '').endsWith('/names')
+
   return (
     <header className="header">
       <Link to="/" className="brand">
@@ -44,9 +53,20 @@ export function Header({
         </div>
       )}
 
-      <Link to="/names" className="icon-btn" aria-label="Browse all names as a list">
-        List
-      </Link>
+      {onList ? (
+        <Link
+          to="/explore"
+          search={{ g: planeGender, x: DEFAULT_X, y: DEFAULT_Y }}
+          className="icon-btn"
+          aria-label="Back to the plane"
+        >
+          Plane
+        </Link>
+      ) : (
+        <Link to="/names" className="icon-btn" aria-label="Browse all names as a list">
+          List
+        </Link>
+      )}
       <Link
         to="/shortlist"
         search={{ list: undefined }}

@@ -13,8 +13,8 @@ export interface ExploreSearch {
 // Both defaults must be axes the whole corpus is scored on, or the first thing
 // a visitor sees is an empty plane. An unknown or dropped axis in the URL — `era`
 // was removed — falls back here rather than 404ing, so old links keep working.
-const DEFAULT_X: AxisId = 'pronounceability'
-const DEFAULT_Y: AxisId = 'tone'
+export const DEFAULT_X: AxisId = 'pronounceability'
+export const DEFAULT_Y: AxisId = 'tone'
 
 /**
  * Every view is linkable: gender, both axes and the selection all live in the

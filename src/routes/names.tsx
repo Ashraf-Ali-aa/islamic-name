@@ -59,7 +59,8 @@ function NameList() {
 
   return (
     <>
-      <Header />
+      {/* So returning to the plane lands on the one matching the filter in use. */}
+      <Header planeGender={gender === 'all' ? 'boy' : gender} />
       <div className="page">
         <h1>All names</h1>
         <p className="lede">
