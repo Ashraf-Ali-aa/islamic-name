@@ -21,6 +21,13 @@ function Shortlist() {
   const { list } = Route.useSearch()
   const { slugs, toggle, merge, clear } = useShortlist()
   const [copied, setCopied] = useState(false)
+  const [revealed, setRevealed] = useState(false)
+  // Read after mount: the prerendered HTML has no location, and building the
+  // link during render would bake the build machine's origin into the page.
+  const [{ origin, pathname }, setLocation] = useState({ origin: '', pathname: '' })
+  useEffect(() => {
+    setLocation({ origin: window.location.origin, pathname: window.location.pathname })
+  }, [])
 
   // A shared link merges into whatever is already saved rather than replacing
   // it: the recipient usually has their own picks, and losing them would be rude.
@@ -31,20 +38,36 @@ function Shortlist() {
 
   const names = slugs.map(getName).filter((n) => n !== undefined)
 
+  const shareUrl = `${origin}${pathname}?list=${encodeShortlist(slugs)}`
+
+  /**
+   * Share sheet, then clipboard, then show the link and let them copy it.
+   *
+   * The third step is not paranoia. `navigator.share` is missing outside a
+   * secure context and rejects when the user dismisses the sheet, and
+   * `navigator.clipboard` is undefined on plain http — so on a device where
+   * both fail, the old code threw inside an unawaited promise and the button
+   * did nothing at all, silently. A shortlist you cannot get off the device is
+   * the one feature here that has to work.
+   */
   const share = async () => {
-    const url = `${window.location.origin}${window.location.pathname}?list=${encodeShortlist(slugs)}`
-    const payload = { title: 'Our name shortlist', url }
     if (navigator.share) {
       try {
-        await navigator.share(payload)
+        await navigator.share({ title: 'Our name shortlist', url: shareUrl })
         return
       } catch {
-        // Cancelled or unavailable — fall through to the clipboard.
+        // Dismissed, or unavailable — fall through.
       }
     }
-    await navigator.clipboard.writeText(url)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2200)
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+      return
+    } catch {
+      // Fall through.
+    }
+    setRevealed(true)
   }
 
   return (
@@ -92,6 +115,18 @@ function Shortlist() {
               <button onClick={share}>{copied ? 'Link copied' : 'Share this list'}</button>
               <button onClick={clear}>Clear</button>
             </div>
+
+            {revealed && (
+              <div className="share-fallback">
+                <label htmlFor="share-url">Copy this link</label>
+                <input
+                  id="share-url"
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(e) => e.currentTarget.select()}
+                />
+              </div>
+            )}
 
             <p className="section-title" style={{ marginTop: 20 }}>
               Remove a name
